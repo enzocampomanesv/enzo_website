@@ -1,10 +1,11 @@
 :root {
   --bg: #0a1424; --panel: #101d32; --deep: #081323; --line: #62799c; --rule: #2b3b55; --ink: #f2f4f7; --mute: #b3c0d4;
   --button: #f0935a; --button-ink: #221004;
-  --orange: #f0935a; --leaf: #b5d56a; --sky: #8fcaf0; --cream: #f1e6cb; --brick: #8290a8;
+  --orange: #f0935a; --leaf: #b5d56a; --sky: #8fcaf0;
   --gold: #e0bd6c; --pic: #0f1d33;
-  --orange-roof: #e08a56; --cream-roof: #d5dbe4; --tree: #527a5c; --tree-light: #5d8866; --river: #4d93c8;
-  --ground: #16263f; --road: #33476a; --sea: #0f1d33; --land: #2c3f5c; --sky-night: #0c182b;
+  --orange-roof: #e08a56; --tree: #2f4a45; --river: #1d4468;
+  --ground: #15233a; --road: #263852; --sea: #0f1d33; --land: #2c3f5c; --sky-night: #0c182b;
+  --house-1: #7d8a9e; --house-2: #a9b4c3; --house-3: #5f6d83; --shadow: #060d19; --bank: #5b83a6;
   --side: clamp(16px, 4vw, 56px);
   color-scheme: dark;
 }
@@ -12,7 +13,8 @@
   --bg: #eef3fa; --panel: #ffffff; --deep: #14284a; --line: #758bab; --rule: #b8c5d7; --ink: #14284a; --mute: #4a5d7c;
   --button: #14284a; --button-ink: #ffffff;
   --orange: #c25a26; --leaf: #5b7d2c; --sky: #1f6da8; --gold: #9a7420; --pic: #ffffff;
-  --orange-roof: #dc7f49; --cream-roof: #ffffff; --brick: #8c99ad; --tree: #7ea283; --tree-light: #8bae8f; --river: #6fb0dd;
+  --orange-roof: #dc7f49; --house-1: #8996a9; --house-2: #ffffff; --house-3: #67758b; --shadow: #a9b5c4; --bank: #7d9db8;
+  --tree: #a3bda6; --river: #a5c6de;
   --ground: #dde4ec; --road: #ffffff; --sea: #dbe5ef; --land: #aebccd; --sky-night: #e6ecf3;
   color-scheme: light;
 }
@@ -55,7 +57,7 @@ header nav { display: flex; align-items: center; gap: clamp(12px, 2vw, 24px); }
 .stop h2 { font-size: clamp(32px, min(5.4vw, 9svh), 76px); line-height: 1.02; padding-top: 1svh; font-weight: 540; font-stretch: 108%; letter-spacing: -.03em; }
 .stop p { margin-top: min(14px, 1.6svh); font-size: clamp(18px, min(1.9vw, 3.2svh), 25px); line-height: 1.4; max-width: 36em; }
 .stop ul { display: flex; flex-wrap: wrap; gap: 8px; margin-top: min(16px, 2svh); }
-.open { display: inline-block; border: 1px solid var(--ink); background: rgb(7 15 30 / .55); font-weight: 500; text-decoration: none; padding: 8px 14px; }
+.open { display: inline-block; border: 1px solid var(--ink); background: rgb(var(--veil) / .55); font-weight: 500; text-decoration: none; padding: 8px 14px; }
 .open:hover { background: var(--ink); color: var(--bg); }
 #panel .open { background: none; }
 #panel .open:hover { background: var(--ink); color: var(--panel); }
@@ -65,20 +67,24 @@ header nav { display: flex; align-items: center; gap: clamp(12px, 2vw, 24px); }
 .pin { position: absolute; left: 0; top: 0; width: 0; height: 0; padding: 0; border: 0; background: none; opacity: 0; transition: opacity .3s; }
 .pin.on { opacity: 1; }
 .pin.on span { pointer-events: auto; }
-.pin span { position: absolute; bottom: 34px; left: 0; transform: translateX(-50%); white-space: nowrap; background: rgb(7 15 30 / .82); color: var(--ink); font-size: 15px; font-weight: 500; padding: 6px 10px; }
+.pin span { position: absolute; bottom: 34px; left: 0; transform: translateX(-50%); white-space: nowrap; background: rgb(var(--veil) / .82); color: var(--ink); font-size: 15px; font-weight: 500; padding: 6px 10px; }
 .pin span::after { content: ''; position: absolute; left: 50%; top: 100%; height: 34px; border-left: 1px solid var(--ink); }
-/* the landscape has its own hours, so what lies on it keeps the night colours in both themes */
-.stage, body:not(.cv, .story) header { --bg: #0c1a30; --ink: #f2f4f7; --button: #f0935a; --button-ink: #221004; color: var(--ink); }
+/* the landscape has its own hours, so what lies on it follows those and not the theme */
+.stage, body:not(.cv, .story) header { --bg: #0c1a30; --ink: #f2f4f7; --button: #f0935a; --button-ink: #221004; --veil: 7 15 30; --craft: #c9d3e0; --mark: #f0935a; color: var(--ink); }
+[data-sky='day'] .stage, [data-sky='day'] body:not(.cv, .story) header { --bg: #ffffff; --ink: #0f1d33; --veil: 240 244 248; --craft: #33476a; --mark: #c25a26; }
 #time { margin-bottom: 10px; font-size: 15px; transition: opacity .3s; }
 .stage:has(.stop:not(:first-child).on) #time { opacity: 0; }
-.foot { position: absolute; inset: auto 0 0; padding: 48px var(--side) 10px; background: linear-gradient(transparent, rgb(7 15 30 / .86) 62%); }
-.legs { display: flex; flex-wrap: wrap; gap: 0 26px; font-size: 16px; border-top: 1px solid rgb(255 255 255 / .28); }
+.foot { position: absolute; inset: auto 0 0; padding: 48px var(--side) 10px; background: linear-gradient(transparent, rgb(var(--veil) / .86) 62%); }
+.legs { display: flex; flex-wrap: wrap; gap: 0 26px; font-size: 16px; border-top: 1px solid color-mix(in srgb, var(--ink) 32%, transparent); }
 .legs a { margin-top: -1px; padding: 11px 0; border-top: 2px solid transparent; text-decoration: none; }
 .legs a:hover { text-decoration: underline; }
-.legs a[aria-current] { border-color: var(--orange); }
+.legs a[aria-current] { border-color: var(--mark); }
 .legs a:last-child { margin-left: auto; }
 
 .mosaic { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 28px 16px; margin-top: 22px; }
+/* a finished map: low scores orange, high scores pale */
+.score { --house-1: #d8602f; --house-2: #eda66c; --house-3: #e6e4dc; }
+[data-theme='light'] .score { --house-3: #ffffff; }
 .art { background: var(--pic); }
 .tile { grid-column: span var(--span); display: flex; flex-direction: column; overflow: hidden; text-decoration: none; }
 .tile svg { width: 100%; height: 230px; }

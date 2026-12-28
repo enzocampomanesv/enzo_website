@@ -7,11 +7,11 @@ import { stops, bySlug } from '../data/projects.js';
     <canvas aria-hidden="true"></canvas>
     <svg class="sat" aria-hidden="true">
       <defs><linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".2" /><stop offset="1" stop-color="#fff" stop-opacity="0" /></linearGradient></defs>
-      <path class="beam" fill="url(#fade)" /><path class="rim" fill="none" stroke="#fff" stroke-opacity=".34" />
+      <path class="beam" fill="url(#fade)" /><path class="rim" fill="none" stroke="var(--ink)" stroke-opacity=".4" />
       <g class="craft">
-        <path d="M-12 0H12" stroke="#c9d3e0" stroke-width="1.6" />
-        <path d="M-44 -6.5H-12V6.5H-44zM12 -6.5H44V6.5H12z" fill="#16294a" stroke="#c9d3e0" />
-        <path d="M-36 -6.5v13M-28 -6.5v13M-20 -6.5v13M20 -6.5v13M28 -6.5v13M36 -6.5v13M-44 0h32M12 0h32" stroke="#c9d3e0" stroke-opacity=".55" stroke-width=".7" />
+        <path d="M-12 0H12" stroke="var(--craft)" stroke-width="1.6" />
+        <path d="M-44 -6.5H-12V6.5H-44zM12 -6.5H44V6.5H12z" fill="#16294a" stroke="var(--craft)" />
+        <path d="M-36 -6.5v13M-28 -6.5v13M-20 -6.5v13M20 -6.5v13M28 -6.5v13M36 -6.5v13M-44 0h32M12 0h32" stroke="var(--craft)" stroke-opacity=".55" stroke-width=".7" />
         <path d="M-7 -9H7V8H-7z" fill="#e9edf2" /><path d="M2 -9H7V8H2z" fill="#a9b5c6" /><path d="M-4 8H4L6 13H-6z" fill="#f0935a" />
       </g>
     </svg>

@@ -2,19 +2,24 @@
 const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
 const mix = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
 
-// hour, sky at the top, sky at the horizon, ground, stars
+// hour, sky at the top, sky at the horizon, stars, lit windows, day (1) or night (0)
+// It turns from dark to light within minutes, so that there is always enough contrast for the words.
 const HOURS = [
-  [0, '#070f1e', '#1f3a5c', '#0b1628', 1],
-  [5, '#070f1e', '#1f3a5c', '#0b1628', 1],
-  [6.3, '#141d38', '#b9796a', '#141d33', 0.25],
-  [8, '#14293f', '#8ba3b4', '#14263a', 0],
-  [12, '#15304a', '#93adbd', '#152a3e', 0],
-  [17, '#152b43', '#a3aeb0', '#15273b', 0],
-  [19, '#17193a', '#d07a4e', '#161a33', 0.15],
-  [20.5, '#0c142b', '#4d4a70', '#0f172e', 0.8],
-  [22, '#070f1e', '#1f3a5c', '#0b1628', 1],
-  [24, '#070f1e', '#1f3a5c', '#0b1628', 1],
-].map(([h, top, hor, ground, stars]) => ({ h, top: hex(top), hor: hex(hor), ground: hex(ground), stars }));
+  [0, '#070f1e', '#1c3352', 1, 1, 0],
+  [5, '#070f1e', '#1c3352', 1, 0.8, 0],
+  [6.2, '#141d38', '#a87268', 0.25, 0.7, 0],
+  [6.9, '#2a3352', '#e0a080', 0, 0.3, 0],
+  [7, '#cfd6dd', '#f6dcc4', 0, 0, 1],
+  [9, '#bfd6e8', '#eef3f5', 0, 0, 1],
+  [13, '#afcfe8', '#eaf1f6', 0, 0, 1],
+  [16.5, '#c3d5e2', '#f4eee2', 0, 0, 1],
+  [18, '#dccfc6', '#f7c79a', 0, 0, 1],
+  [18.1, '#33305a', '#e58d58', 0, 0.4, 0],
+  [19, '#1b1c40', '#cf7a50', 0.15, 0.8, 0],
+  [20.5, '#0c142b', '#46446a', 0.8, 1, 0],
+  [22, '#070f1e', '#1c3352', 1, 1, 0],
+  [24, '#070f1e', '#1c3352', 1, 1, 0],
+].map(([h, top, hor, stars, lights, day]) => ({ h, top: hex(top), hor: hex(hor), stars, lights, day }));
 
 export const clock = (d = new Date()) => d.getHours() + d.getMinutes() / 60;
 
@@ -24,8 +29,7 @@ export function skyAt(hour) {
   const b = HOURS[i + 1];
   const t = (hour - a.h) / (b.h - a.h);
   const n = (k) => a[k] + (b[k] - a[k]) * t;
-  const c = (k) => mix(a[k], b[k], t);
-  return { top: c('top'), hor: c('hor'), ground: c('ground'), stars: n('stars') };
+  return { top: mix(a.top, b.top, t), hor: mix(a.hor, b.hor, t), stars: n('stars'), lights: n('lights'), day: n('day') };
 }
 
 // Where the sun or the moon stands: x from 0 (rising) to 1 (setting), up from 0 (horizon) to 1.

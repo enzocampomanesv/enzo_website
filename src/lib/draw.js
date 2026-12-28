@@ -31,7 +31,21 @@ export const wave = (v, n) => {
 export const BLOCK = { t: 0.25, d: 0.55, o: 0.95, w: 0, s: 4 };
 export const GAP = [235, 165, 82];
 
-export function town({ t, d, o, w, s, gap }) {
+// zones: true groups the houses in three tones by neighbourhood, like a finished map
+const hull = (p) => {
+  p.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+  const turn = (a, b, c) => (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);
+  const side = (q) => {
+    const h = [];
+    for (const v of q) {
+      while (h.length > 1 && turn(h.at(-2), h.at(-1), v) <= 0) h.pop();
+      h.push(v);
+    }
+    return h.slice(0, -1);
+  };
+  return [...side(p), ...side([...p].reverse())];
+};
+export function town({ t, d, o, w, s, gap, zones }) {
   const c = 66 - 34 * d,
     A = (1 - o) * 24,
     R = (n) => rnd(n + s * 137.3),
@@ -77,7 +91,7 @@ export function town({ t, d, o, w, s, gap }) {
   const tree = (x, y, r) => {
     if (wet(x, y, 27)) return;
     const [a, b] = W(x, y);
-    o1.ts += oval(a + 2.5, b + 3, r, r);
+    o1.ts += oval(a + r * 0.7, b + r * 0.55, r, r);
     o1.tr += oval(a, b, r, r);
     o1.th += oval(a - r * 0.25, b - r * 0.3, r * 0.5, r * 0.5);
   };
@@ -100,19 +114,19 @@ export function town({ t, d, o, w, s, gap }) {
           poly = (p) => 'M' + p.map((v) => P(v[0], v[1])).join('L') + 'z';
         if (gap && Math.hypot(x - gap[0], y - gap[1]) < gap[2]) o1.gone += poly(q);
         else {
-          const z = 2 + 2 * (1 - d);
+          const z = c * (0.16 + 0.16 * R(k + 11)),
+            foot = q.map((v) => W(v[0], v[1]));
           o1.sh +=
             'M' +
-            q
-              .map((v) => {
-                const e = W(v[0], v[1]);
-                return f1(e[0] + z) + ' ' + f1(e[1] + z * 1.3);
-              })
+            hull([...foot, ...foot.map((v) => [v[0] + z, v[1] + z * 0.8])])
+              .map((v) => f1(v[0]) + ' ' + f1(v[1]))
               .join('L') +
             'z';
-          const u = R(k + 3);
+          const u = zones
+            ? 0.5 + 0.3 * Math.sin(x / 74 + 1) + 0.3 * Math.cos(y / 58 + x / 160) + 0.12 * (R(k + 3) - 0.5)
+            : R(k + 3);
           o1[u < 0.45 ? 'h1' : u < 0.75 ? 'h2' : 'h3'] += poly(q);
-          o1.hd += poly([[x - hw, y], [x + hw, y], q[2], q[3]]);
+          o1.hd += `M${P(x - hw, y)}L${P(x + hw, y)}`;
         }
       } else if (!gap || Math.hypot(x - gap[0], y - gap[1]) > gap[2])
         for (let m = 0; m < Math.round(t * 5); m++)
@@ -123,3 +137,7 @@ export function town({ t, d, o, w, s, gap }) {
   for (const m in o1) if (o1[m] === '') o1[m] = 'M0 -99h0';
   return o1;
 }
+
+// The same neighbourhood as SVG, for the pages and for the parts drawn in the browser
+export const townSvg = (t) =>
+  `<path d="M-9 -9H490V350H-9z" fill="var(--ground)"/><g fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="${t.rv}" stroke="var(--road)" stroke-width="${t.rw}"/><path d="${t.rh}" stroke="var(--road)" stroke-width="${t.rw}"/><path d="${t.riv}" stroke="var(--bank)" stroke-width="47.5"/><path d="${t.riv}" stroke="var(--river)" stroke-width="45"/></g><path d="${t.ts}${t.sh}" fill="var(--shadow)"/><g stroke="var(--ground)" stroke-width=".7"><path d="${t.tr}" fill="var(--tree)"/><path d="${t.h1}" fill="var(--house-1)"/><path d="${t.h2}" fill="var(--house-2)"/><path d="${t.h3}" fill="var(--house-3)"/></g><path d="${t.hd}" fill="none" stroke="var(--ground)" stroke-opacity=".45" stroke-width=".9"/><path d="${t.gone}" fill="none" stroke="var(--orange)" stroke-width="1.6"/>`;

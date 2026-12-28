@@ -1,5 +1,5 @@
 import { createFlight } from '../lib/flight.js';
-import { clock, nightPath } from '../lib/daylight.js';
+import { clock, nightPath, skyAt } from '../lib/daylight.js';
 
 const $ = (q, el = document) => el.querySelector(q);
 const $$ = (q, el = document) => [...el.querySelectorAll(q)];
@@ -70,6 +70,7 @@ function tellTime() {
   const now = new Date();
   if (fixed !== null) now.setHours(Math.floor(fixed), Math.round((fixed % 1) * 60), 0);
   flight.S.hour = clock(now);
+  document.documentElement.dataset.sky = skyAt(clock(now)).day ? 'day' : 'night';
   const time = now.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
   $('#time').textContent = `It's ${time} here too.`;
   $('#night').setAttribute('d', nightPath(now));

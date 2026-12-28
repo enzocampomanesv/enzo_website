@@ -201,11 +201,19 @@ const looks = (async () => {
     await p.screenshot({ path: `tests/shots/hour-${h}.png` });
     await p.context().close();
   }
-  const f = await page(1280, 720);
+  const night = await page(1280, 720, '?test&hour=22');
+  ok('dark at night', (await night.locator('html').getAttribute('data-theme')) === 'dark');
+  await night.context().close();
+  const f = await page(1280, 720, '?test&hour=11');
+  ok('light by day', (await f.locator('html').getAttribute('data-theme')) === 'light');
   await f.screenshot({ path: 'tests/shots/full.png', fullPage: true });
   ok('email link', (await f.locator('#contact a[href^="mailto:"]').count()) === 1);
   await f.locator('#cv').screenshot({ path: 'tests/shots/jobs.png' });
   ok('seven jobs and degrees', (await f.locator('.post').count()) === 7);
+  await f.locator('#theme').click();
+  ok('the visitor can choose dark by day', (await f.locator('html').getAttribute('data-theme')) === 'dark');
+  await f.reload();
+  ok('and it is remembered', (await f.locator('html').getAttribute('data-theme')) === 'dark');
   await f.locator('#theme').click();
   ok('light theme', (await f.locator('html').getAttribute('data-theme')) === 'light');
   await f.locator('#projects').scrollIntoViewIfNeeded();

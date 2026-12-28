@@ -1,5 +1,5 @@
 // The three things you can try inside a project. Loaded the first time one is opened.
-import { wave, f1, dot } from '../lib/draw.js';
+import { wave, f1, dot, townSvg } from '../lib/draw.js';
 import { SP, TOWN, DUEL, X4, dotp, learn, SAY, alt } from '../lib/voter.js';
 import loudness from '../data/loudness.json';
 
@@ -124,8 +124,8 @@ export function radar(root) {
   draw();
 }
 
-const townSvg = (t) =>
-  `<svg viewBox="0 0 480 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M-9 -9H490V350H-9z" fill="var(--ground)"/><g fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="${t.rv}" stroke="var(--road)" stroke-width="${t.rw}"/><path d="${t.riv}" stroke="var(--river)" stroke-width="46"/><path d="${t.rh}" stroke="var(--road)" stroke-width="${t.rw}"/></g><path d="${t.sh}" fill="#06101f" fill-opacity=".38"/><path d="${t.h1}" fill="var(--brick)"/><path d="${t.h2}" fill="var(--cream-roof)"/><path d="${t.h3}" fill="var(--orange-roof)"/><path d="${t.hd}" fill="#3a1408" fill-opacity=".2"/><path d="${t.ts}" fill="#06101f" fill-opacity=".3"/><path d="${t.tr}" fill="var(--tree)"/><path d="${t.th}" fill="var(--tree-light)"/></svg>`;
+const townPicture = (t) =>
+  `<svg class="town" viewBox="0 0 480 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${townSvg(t)}</svg>`;
 
 export function voter(root) {
   const box = $('[data-demo]', root);
@@ -158,7 +158,7 @@ export function voter(root) {
   const draw = () => {
     if (turn < DUEL.length) {
       const [a, b] = DUEL[turn];
-      box.innerHTML = `<h3>Which one would you rather live in?</h3><div class="duo">${[a, b].map((i) => `<button type="button" class="pick" aria-label="${alt(SP[i])}">${townSvg(TOWN[i])}</button>`).join('')}</div><p class="row"><span aria-live="polite"><strong>${turn + 1} of ${DUEL.length}.</strong> ${said}</span><button type="button" class="chip" data-skip>I can't choose</button></p>`;
+      box.innerHTML = `<h3>Which one would you rather live in?</h3><div class="duo">${[a, b].map((i) => `<button type="button" class="pick" aria-label="${alt(SP[i])}">${townPicture(TOWN[i])}</button>`).join('')}</div><p class="row"><span aria-live="polite"><strong>${turn + 1} of ${DUEL.length}.</strong> ${said}</span><button type="button" class="chip" data-skip>I can't choose</button></p>`;
       const [left, right] = box.querySelectorAll('.pick');
       left.onclick = () => choose(a, b);
       right.onclick = () => choose(b, a);
@@ -174,7 +174,7 @@ export function voter(root) {
     const top = w.map((v, i) => [Math.abs(v), SAY[i][v > 0 ? 0 : 1]]).sort((p, q) => q[0] - p[0]);
     const rank = SP.map((q, i) => [i, dotp(w, X4(q))]).sort((p, q) => q[1] - p[1]);
     box.innerHTML = won.length
-      ? `<h3 tabindex="-1">This is your own AI-voter.</h3><p>From ${won.length} ${won.length === 1 ? 'choice' : 'choices'}, the model thinks you like ${top[0][1]} and ${top[1][1]}.${tries ? ` It guessed ${hits} of ${tries} right along the way.` : ''} This is how it would order all twelve places for you.</p><ol class="rank">${rank.map(([i], n) => `<li>${townSvg(TOWN[i])}${n === 0 ? 'Your best match' : n === 11 ? 'Your last choice' : n + 1}</li>`).join('')}</ol>`
+      ? `<h3 tabindex="-1">This is your own AI-voter.</h3><p>From ${won.length} ${won.length === 1 ? 'choice' : 'choices'}, the model thinks you like ${top[0][1]} and ${top[1][1]}.${tries ? ` It guessed ${hits} of ${tries} right along the way.` : ''} This is how it would order all twelve places for you.</p><ol class="rank">${rank.map(([i], n) => `<li>${townPicture(TOWN[i])}${n === 0 ? 'Your best match' : n === 11 ? 'Your last choice' : n + 1}</li>`).join('')}</ol>`
       : '<h3 tabindex="-1">No winner this time.</h3><p>You skipped every pair, so the model learned nothing.</p>';
     box.insertAdjacentHTML('beforeend', '<p><button type="button" class="main">Start again</button></p>');
     $('.main', box).onclick = reset;

@@ -1,17 +1,6 @@
 ---
-// A neighbourhood seen from above. Pass the result of town().
-const { t } = Astro.props;
+// A neighbourhood seen from above. Pass the result of town(). score: true colours the houses as on a finished map.
+import { townSvg } from '../lib/draw.js';
+const { t, score } = Astro.props;
 ---
-<svg viewBox="0 0 480 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-  <path d="M-9 -9H490V350H-9z" fill="var(--ground)"></path>
-  <g fill="none" stroke-linejoin="round" stroke-linecap="round">
-    <path d={t.rv} stroke="var(--road)" stroke-width={t.rw}></path>
-    <path d={t.riv} stroke="var(--river)" stroke-width="46"></path>
-    <path d={t.rh} stroke="var(--road)" stroke-width={t.rw}></path>
-  </g>
-  <path d={t.sh} fill="#06101f" fill-opacity=".38"></path>
-  <path d={t.h1} fill="var(--brick)"></path><path d={t.h2} fill="var(--cream-roof)"></path><path d={t.h3} fill="var(--orange-roof)"></path>
-  <path d={t.hd} fill="#3a1408" fill-opacity=".2"></path>
-  <path d={t.gone} fill="none" stroke="var(--cream-roof)" stroke-width="2" stroke-dasharray="4 4"></path>
-  <path d={t.ts} fill="#06101f" fill-opacity=".3"></path><path d={t.tr} fill="var(--tree)"></path><path d={t.th} fill="var(--tree-light)"></path>
-</svg>
+<svg class:list={['town', { score }]} viewBox="0 0 480 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true" set:html={townSvg(t)} />

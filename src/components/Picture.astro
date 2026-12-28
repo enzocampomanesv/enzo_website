@@ -3,13 +3,13 @@
 import Town from './Town.astro';
 import { town, BLOCK, GAP } from '../lib/draw.js';
 import { ART } from '../lib/pictures.js';
-import { TOWN } from '../lib/voter.js';
+import { SP } from '../lib/voter.js';
 import m from '../data/maize.json';
 const { project: p } = Astro.props;
-const towns = { town: TOWN[4], gone: town({ ...BLOCK, gap: GAP }) };
+const towns = { town: town({ ...SP[4], zones: true }), gone: town({ ...BLOCK, gap: GAP }) };
 const art = ART[p.picture]?.();
 ---
-{towns[p.picture] && <Town t={towns[p.picture]} />}
+{towns[p.picture] && <Town t={towns[p.picture]} score={p.picture === 'town'} />}
 {p.picture === 'maize' && (
   <svg class="art" viewBox="0 0 640 330" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
     <g fill="var(--leaf)"><path d={m.far} opacity=".28" /><path d={m.mid} opacity=".5" /><path d={m.near} opacity=".9" /></g>
