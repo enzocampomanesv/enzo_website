@@ -151,9 +151,15 @@ const panel = (async () => {
   ok('voter handles skipping', (await p.locator('#panel').innerText()).includes('learned nothing'));
   await p.locator('.close').click();
   await p.locator('.tile[data-open="radar-change-detection"]').click();
+  const cleared = () => p.locator('.block.cleared').count();
+  const says = () => p.locator('[data-says]').innerText();
   await p.locator('#pass').fill('17');
-  await p.locator('[data-check]').click();
-  ok('radar answer', (await p.locator('[data-says]').innerText()).includes('never came back'));
+  ok('radar before the demolition', !(await cleared()) && (await says()).includes('standing'));
+  await p.locator('#pass').press('ArrowRight');
+  await p.waitForTimeout(400);
+  await p.screenshot({ path: 'tests/shots/panel-radar.png' });
+  ok('radar after the demolition', (await cleared()) && (await says()).startsWith('Pass 18 of 28. The houses are gone'));
+  ok('radar card has no button that looks idle', !(await p.locator('[data-project="radar-change-detection"] button').count()));
   await p.locator('.close').click();
   await p.locator('.tile[data-open="overhear"]').click();
   await p.getByRole('button', { name: 'Shinjuku' }).click();

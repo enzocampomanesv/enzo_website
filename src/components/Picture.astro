@@ -1,11 +1,11 @@
 ---
 // The picture of one project.
 import Town from './Town.astro';
-import { town, ART } from '../lib/draw.js';
+import { town, ART, BLOCK, GAP } from '../lib/draw.js';
 import { TOWN } from '../lib/voter.js';
 import m from '../data/maize.json';
 const { project: p } = Astro.props;
-const towns = { town: TOWN[4], gone: town({ t: 0.25, d: 0.55, o: 0.95, w: 0, s: 4, gap: [235, 165, 82] }) };
+const towns = { town: TOWN[4], gone: town({ ...BLOCK, gap: GAP }) };
 const art = ART[p.picture]?.();
 const v = (c) => `var(--${c})`;
 ---

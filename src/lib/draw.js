@@ -182,6 +182,10 @@ export const wave = (v, n) => {
   return u + `V${f1(150 + h(e[e.length - 1]))}` + d + 'z';
 };
 /* a drawn neighbourhood from above. t trees, d density, o straight streets, w river, s seed; gap removes a patch of houses */
+// The neighbourhood of the radar project, and the part of it that gets demolished.
+export const BLOCK = { t: 0.25, d: 0.55, o: 0.95, w: 0, s: 4 };
+export const GAP = [235, 165, 82];
+
 export function town({ t, d, o, w, s, gap }) {
   const c = 66 - 34 * d,
     A = (1 - o) * 24,

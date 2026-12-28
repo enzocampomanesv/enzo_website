@@ -87,36 +87,41 @@ export function sound(root) {
 }
 
 const ECHO = [74, 79, 71, 77, 82, 75, 70, 78, 76, 81, 73, 77, 80, 72, 78, 75, 79, 41, 36, 43, 38, 34, 40, 37, 42, 35, 39, 36];
-const GONE = 17;
+const GONE = 18; // the first pass after the demolition
 export function radar(root) {
   const input = $('#pass', root);
-  const button = $('[data-check]', root);
-  const says = $('[data-says]', root);
   const x = (i) => 28 + (i * 584) / 27;
-  const y = (v) => 290 - v * 3;
+  const y = (v) => 180 - v * 1.9;
   const set = (name, d) => $(`[data-${name}]`, root).setAttribute('d', d || 'M0 0');
-  const draw = (known) => {
-    const dots = (keep) => ECHO.map((v, i) => (keep(i) ? dot(x(i), y(v)) : '')).join('');
-    set('bar', `M${f1(x(input.value - 1))} 24V276`);
-    set('line', ECHO.map((v, i) => (i ? 'L' : 'M') + f1(x(i)) + ' ' + y(v)).join(''));
+  const dots = (keep) => ECHO.map((v, i) => (keep(i + 1) ? dot(x(i), y(v)) : '')).join('');
+  const draw = () => {
+    const now = +input.value;
+    const says =
+      now < GONE
+        ? 'The houses are standing, and the echo is strong.'
+        : now < GONE + 3
+          ? 'The houses are gone, and the echo has dropped.'
+          : 'The echo stays low. The tool looks for a lasting drop like this one.';
+    set('bar', `M${f1(x(now - 1))} 18V152`);
+    set('line', ECHO.map((v, i) => (i ? 'L' : 'M') + f1(x(i)) + ' ' + f1(y(v))).join(''));
+    set(
+      'later',
+      dots((n) => n > now),
+    );
     set(
       'dots',
-      dots((i) => !known || i < GONE),
+      dots((n) => n <= now && n < GONE),
     );
     set(
       'gone',
-      dots((i) => known && i >= GONE),
+      dots((n) => n <= now && n >= GONE),
     );
-    button.textContent = `After pass ${input.value}`;
-    says.textContent = !known
-      ? ''
-      : +input.value === GONE
-        ? 'Yes. The echo never came back.'
-        : `Not quite. It dropped after pass ${GONE}.`;
+    $('.block', root).classList.toggle('cleared', now >= GONE);
+    $('[data-says]', root).textContent = `Pass ${now} of 28. ${says}`;
+    input.setAttribute('aria-valuetext', `${now} of 28. ${says}`);
   };
-  input.addEventListener('input', () => draw(false));
-  button.addEventListener('click', () => draw(true));
-  draw(false);
+  input.addEventListener('input', draw);
+  draw();
 }
 
 const townSvg = (t) =>
