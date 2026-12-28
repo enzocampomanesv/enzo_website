@@ -1,0 +1,7 @@
+{
+  // Cloudflare: serves the finished files in dist/, nothing runs on a server
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "enzo",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./dist", "not_found_handling": "none" }
+}

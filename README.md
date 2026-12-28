@@ -2,11 +2,14 @@
 
 A static site built with [Astro](https://astro.build). The opening landscape is drawn live on a canvas and follows the visitor's clock.
 
+Live at https://enzo.enzocampomanes.workers.dev
+
 ```
 npm install
 npm run dev      # work on it, at http://localhost:4321
 npm run build    # write the finished site to dist/
 npm test         # check the built site in Chrome (run the build first)
+npm run deploy   # build and publish to Cloudflare
 ```
 
 - `src/data/projects.js`: every project, its text, its link and its place in the landscape
