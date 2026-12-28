@@ -1,0 +1,37 @@
+---
+import Story from '../../layouts/Story.astro';
+const houses = Array.from({ length: 100 }, (_, i) => ({ x: (i % 20) * 32 + 4, y: Math.floor(i / 20) * 34 + 4, planners: i % 20 < 16 || (i % 20 === 16 && i < 40) }));
+---
+<Story slug="ai-voters"
+  about="Residents and city planners in Greater Accra picked the better place to live from pairs of satellite images. Small AI models learned from their answers."
+  lead="Who decides which parts of a city are good to live in? In Ghana we asked residents of deprived neighbourhoods and city planners, and trained small AI models on their answers."
+  team="With Angela Abascal, Lorraine Trento Oliveira, Monika Kuffer, Anne M. Dijkstra, Alfred Stein and Mariana Belgiu.">
+  <h2>The question</h2>
+  <p>Planners have the data and the tools, so livability maps tend to show their view. The people who live in the poorest neighbourhoods know the city well too, but they are rarely asked. We wanted to know whether the two groups see the same city.</p>
+
+  <h2>What we did</h2>
+  <p>We held six workshops with 71 residents of deprived neighbourhoods in Accra and Tema, and one with 15 city planners. Everyone did the same thing: look at two satellite images and pick the better place to live. That gave us 36,291 answers.</p>
+  <p>Comparing every pair of places in the area would have taken about 23 million answers. So we grouped the places by how they are built and picked 660 that cover the whole range, about 90% fewer than there are.</p>
+  <p>Then we trained one model on the residents' answers, one on the planners', and one on both. I call them AI-voters. They look at free radar images from the Sentinel-1 satellites, and they voted on the rest of the city.</p>
+
+  <figure>
+    <svg viewBox="0 0 640 172" role="img" aria-label="100 houses, 82 of them orange">
+      {houses.map((h) => <path d={`M${h.x} ${h.y + 12}l12 -11l12 11v15h-24z`} fill={h.planners ? 'var(--orange-roof)' : 'var(--river)'} />)}
+    </svg>
+    <figcaption>If the area were 100 places, the planners' model would score the <b class="key planners">82 orange ones</b> as more livable than the residents' model does. It would not for the <b class="key residents">18 blue ones</b>.</figcaption>
+  </figure>
+
+  <h2>What we found</h2>
+  <p>The planners' model was much more positive. On a scale from 0 to 1 it gave the area 0.72 on average, and the residents' model gave it 0.52.</p>
+  <p>They also disagreed about where. The residents' model scored crowded areas on the coast low, and the planners' model did not. Along the river it was the other way around.</p>
+  <p>Both groups liked green places. In the workshops, people also talked about "ventilation": enough space between buildings for air to pass through.</p>
+
+  <h2>What to keep in mind</h2>
+  <p>The models are far from perfect. The residents' model picked the same place as the residents 68% of the time, and the planners' model matched the planners 62% of the time. Guessing would give 50%. There was also only one workshop with planners, so their model had much less to learn from.</p>
+
+  <Fragment slot="links">
+    <li><a href="https://doi.org/10.1038/s42949-025-00320-x">Whose city is it? Mapping perceived urban livability with citizen-guided AI</a><span class="quiet">npj Urban Sustainability, 2026</span></li>
+    <li><a href="/#ai-voters">Try a small version</a><span class="quiet">with drawn, made-up places</span></li>
+    <li><a href="https://space4all.web.app/projects/livability/">The project website</a><span class="quiet">Space4All</span></li>
+  </Fragment>
+</Story>

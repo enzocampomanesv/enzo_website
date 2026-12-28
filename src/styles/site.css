@@ -61,7 +61,7 @@ header nav { display: flex; align-items: center; gap: clamp(12px, 2vw, 24px); }
 .pin span { position: absolute; bottom: 34px; left: 0; transform: translateX(-50%); white-space: nowrap; background: var(--ink); color: var(--bg); font-size: 16px; font-weight: 600; padding: 7px 12px; border-radius: 2px; }
 .pin span::after { content: ''; position: absolute; left: 50%; top: 100%; height: 34px; border-left: 3px solid var(--ink); margin-left: -1.5px; }
 /* the landscape has its own hours, so what lies on it keeps the night colours in both themes */
-.stage, body:not(.cv) header { --bg: #0c1a30; --ink: #f4f1e4; --button: #f0935a; --button-ink: #221004; color: var(--ink); }
+.stage, body:not(.cv, .story) header { --bg: #0c1a30; --ink: #f4f1e4; --button: #f0935a; --button-ink: #221004; color: var(--ink); }
 #time { width: max-content; margin-bottom: 4px; background: var(--bg); padding: 6px 12px; font-size: 15px; transition: opacity .3s; }
 .stage:has(.stop:not(:first-child).on) #time { opacity: 0; }
 .foot { position: absolute; bottom: 14px; left: var(--side); right: var(--side); }
@@ -140,6 +140,35 @@ input[type='range'] { width: 100%; height: 32px; margin: 6px 0 0; accent-color: 
 
 .more { margin-top: 18px; }
 
+/* a longer page about one project */
+.story main { max-width: 760px; margin: 0 auto; padding: 84px var(--side) 72px; }
+.banner svg { width: 100%; height: clamp(150px, 26vw, 230px); margin-bottom: 26px; }
+.story h1 { text-wrap: wrap; font-size: clamp(34px, 6vw, 50px); }
+.story h1 + .quiet { margin-top: 4px; }
+.story .lead { margin-top: 16px; font-size: 22px; line-height: 1.4; }
+.story h2 { margin-top: 40px; font-size: 25px; }
+.story main > p:not(.lead, .quiet) { margin-top: 12px; }
+.story .lines + .quiet { margin-top: 12px; }
+.story .made { grid-template-columns: repeat(2, minmax(0, 220px)); gap: 16px; margin: 16px 0 20px; }
+figure { margin: 32px 0 0; padding: 20px; background: var(--panel); }
+figure svg { width: 100%; height: auto; }
+figcaption { margin-top: 14px; font-size: 16px; color: var(--mute); }
+.key { color: var(--ink); white-space: nowrap; }
+.key::before { content: ''; display: inline-block; width: 12px; height: 12px; margin-right: 5px; background: var(--river); }
+.key.planners::before { background: var(--orange-roof); }
+.count { display: grid; gap: 14px; }
+.count b { display: inline-block; min-width: 1.5em; font-size: 22px; }
+.steps { margin-top: 12px; padding-left: 24px; list-style: decimal; }
+.steps li { margin-top: 6px; padding-left: 4px; }
+.scroll { position: relative; overflow-x: auto; }
+.grid { width: 100%; min-width: 600px; border-collapse: separate; border-spacing: 3px; font-size: 15px; font-variant-numeric: tabular-nums; }
+.grid th { font-weight: 600; text-align: left; padding: 4px 6px 4px 0; }
+.grid thead th:not(:first-child), .grid td { text-align: center; padding: 8px 2px; }
+.grid tbody td { background: color-mix(in srgb, #ee8f58 var(--v, 0%), var(--bg)); }
+.grid .strong { color: #221004; font-weight: 600; }
+.grid td.same { background: none; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
 /* the CV page, on screen and on paper */
 .sheet { max-width: 900px; padding: 92px var(--side) 72px; margin: 0 auto; }
 .sheet .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 24px; margin-bottom: 8px; }
@@ -191,6 +220,13 @@ input[type='range'] { width: 100%; height: 32px; margin: 6px 0 0; accent-color: 
   .open { padding: 8px 11px; font-size: 16px; }
   #world text { display: none; }
   #panel article:not([hidden]) { padding: 18px; }
+  figure { padding: 14px 10px; }
+  .grid { min-width: 0; border-spacing: 1px; font-size: 12px; }
+  .grid tbody td { padding: 8px 0; }
+  .grid thead th:not(:first-child) span { writing-mode: vertical-rl; transform: rotate(180deg); }
+  .grid thead th { vertical-align: bottom; }
+  .grid th { padding-right: 3px; }
+  .grid thead th[colspan] { padding: 0 0 4px; }
 }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }

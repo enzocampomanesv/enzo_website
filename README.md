@@ -9,11 +9,13 @@ npm install
 npm run dev      # work on it, at http://localhost:4321
 npm run build    # write the finished site to dist/
 npm test         # check the built site in Chrome (run the build first)
+npm run share    # redraw the picture shown with shared links (run the build first)
 npm run deploy   # build and publish to Cloudflare
 ```
 
 - `src/data/projects.js`: every project, its text, its link and its place in the landscape
 - `src/data/site.js`: papers, jobs and links
+- `src/pages/projects/`: the longer pages about the PhD projects
 - `src/lib/flight.js`: the landscape
 - `src/lib/daylight.js`: colours by the hour, and day and night on the world map
 

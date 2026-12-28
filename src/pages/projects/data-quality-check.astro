@@ -1,0 +1,44 @@
+---
+import Story from '../../layouts/Story.astro';
+const rows = [
+  [33, 'defined what they were mapping'],
+  [16, 'and used data that fit the definition'],
+  [5, 'and wrote down the rules for labelling it'],
+  [20, 'kept training and test areas apart'],
+  [12, 'shared any data, code or maps'],
+];
+---
+<Story slug="data-quality-check" draft
+  about="A review of 50 studies that map deprived urban areas with AI, and a checklist for the data behind such maps."
+  lead="Maps of deprived neighbourhoods made with AI often report very high accuracy. We looked at the data behind them."
+  team="With Monika Kuffer, Alfred Stein, Lorraine Trento Oliveira, Anne M. Dijkstra, Jasper van Vliet, Hannes Taubenböck, Angela Abascal, Stefanos Georganos and Mariana Belgiu.">
+  <h2>The question</h2>
+  <p>To find deprived neighbourhoods in satellite images, a model needs examples, and somebody has to decide what counts as one. People who use the map can only judge it if they know how that was done. We wanted to know how often they are told.</p>
+
+  <h2>What we did</h2>
+  <p>We read 50 studies published between 2017 and 2024 that map deprived urban areas with machine learning. For each one we noted how the area was defined, who made the examples, how the model was tested, and what was shared.</p>
+
+  <figure>
+    <ul class="count">
+      {rows.map(([n, what]) => (
+        <li>
+          <p><b>{n}</b> {what}</p>
+          <svg viewBox="0 0 640 24" aria-hidden="true">{Array.from({ length: 50 }, (_, i) => <circle cx={7 + i * 12.77} cy="12" r="4.8" fill={i < n ? 'var(--orange-roof)' : 'var(--line)'} fill-opacity={i < n ? 1 : 0.45} />)}</svg>
+        </li>
+      ))}
+    </ul>
+    <figcaption>Each dot is one of the 50 studies. The second and third rows count only studies that are also in the row above.</figcaption>
+  </figure>
+
+  <h2>What we found</h2>
+  <p>Most studies said what they meant by a deprived area. Only five went all the way from that definition to the rules used to label the examples.</p>
+  <p>Testing was a problem too. Places close together look alike, so a model that is tested right next to where it was trained has an easy exam. Studies that kept the two apart reported lower scores: typically 0.83 instead of 0.94 for deep learning. The studies differ in other ways as well, so this is a pattern and not proof.</p>
+  <p>From this we made a checklist for the people who produce such data. It has 20 parts in seven groups, from who made the labels to how residents are protected, and four other researchers in the field helped us improve it. It does not give a dataset a grade. It asks for the facts, so that others can decide whether the data suits their purpose.</p>
+
+  <h2>What to keep in mind</h2>
+  <p>Leaving something out of a paper does not mean it was not done. And some data should stay private, because showing exactly where people live can put them at risk of eviction.</p>
+
+  <Fragment slot="links">
+    <li><a href="https://space4all.web.app/tools/data-quality/">The checklist as a web tool</a><span class="quiet">Space4All</span></li>
+  </Fragment>
+</Story>

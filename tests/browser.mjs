@@ -219,6 +219,33 @@ const looks = (async () => {
   await cv.waitForSelector('#panel[open]');
   ok('CV links open the project', (await cv.locator('#panel article:not([hidden]) h2').innerText()) === 'AI-voters');
   await cv.context().close();
+  // the longer project pages, reached from a panel
+  const s = await page(1280, 900);
+  await s.locator('.tile[data-open="city-to-city-transfer"]').click();
+  await s.getByRole('link', { name: 'What we did and found' }).click();
+  await s.waitForURL('**/projects/city-to-city-transfer/');
+  ok('panel leads to the longer page', (await s.locator('h1').innerText()) === 'City-to-city transfer');
+  ok('transfer table has 42 results', (await s.locator('.grid tbody td:not(.same)').count()) === 42);
+  await s.context().close();
+  for (const slug of ['ai-voters', 'city-to-city-transfer', 'data-quality-check']) {
+    for (const [w, h] of [
+      [1280, 900],
+      [360, 700],
+    ]) {
+      const q = await page(w, h, `projects/${slug}/`);
+      ok(`${slug} fits ${w}`, await q.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+      const cut = () => [...document.querySelectorAll('.scroll')].some((e) => e.scrollWidth > e.clientWidth);
+      ok(`${slug} shows its whole table at ${w}`, !(await q.evaluate(cut)));
+      const image = await q.locator('meta[property="og:image"]').getAttribute('content');
+      ok(`${slug} has a share picture`, (await q.request.get(base + new URL(image).pathname.slice(1))).ok());
+      await q.screenshot({ path: `tests/shots/${slug}-${w}.png`, fullPage: true });
+      if (w > 1000) {
+        await q.locator('#theme').click();
+        await q.locator('figure').screenshot({ path: `tests/shots/${slug}-light.png` });
+      }
+      await q.context().close();
+    }
+  }
   const cp = await page(360, 700, 'cv/');
   ok('CV fits a phone', await cp.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   await cp.screenshot({ path: 'tests/shots/cv-phone.png' });

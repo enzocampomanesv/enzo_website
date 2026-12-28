@@ -35,6 +35,7 @@ const places = [['venice', 'Venice', 'Venice on a September morning.'], ['times_
         )}
         {p.demo === 'radar' && <p class="small">Drag the slider to move through 28 satellite passes over the same houses. Each dot is the strength of the echo on one pass. I made up this example. The real tool reads Sentinel-1.</p>}
         {p.demo === 'voter' && <div data-demo="voter"></div>}
+        {p.page && <p><a class="open" href={`/projects/${p.slug}/`}>What we did and found</a></p>}
         {p.url ? <p><a href={p.url}>{p.link}</a></p> : <p class="quiet">{p.note ?? 'There is no public page for this.'} <a href="#contact" data-close>Ask me about it</a>.</p>}
       </div>
     </article>

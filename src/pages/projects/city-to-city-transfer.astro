@@ -1,0 +1,54 @@
+---
+import Story from '../../layouts/Story.astro';
+import { cities, score } from '../../data/transfer.js';
+const text = (v) => v.toFixed(2).replace('-', '−');
+---
+<Story slug="city-to-city-transfer" draft
+  about="Can a livability model made in one city be used in another? A test between seven cities in Africa and Asia."
+  lead="Can a livability model made in one city be used in another? We tried it between seven cities in Africa and Asia."
+  team="With Angela Abascal, Lorraine Trento Oliveira, Monika Kuffer, Anne M. Dijkstra and Mariana Belgiu.">
+  <h2>The question</h2>
+  <p>The <a href="/projects/ai-voters/">AI-voters</a> learn from people who live in the city. That works, but every new city needs its own workshops and its own model. If a model from one city also worked in the next, mapping would be a lot cheaper. It would also mean assuming that people everywhere want the same things from a place.</p>
+
+  <h2>What we did</h2>
+  <p>In seven cities, 378 residents compared pairs of satellite images and picked the better place to live. We trained one model per city, and then used each of them, unchanged, in the other six.</p>
+
+  <figure>
+    <div class="scroll" tabindex="0" role="region" aria-label="Table of results">
+      <table class="grid">
+        <thead>
+          <tr><td></td><th colspan="7" scope="colgroup">Used in</th></tr>
+          <tr><th scope="col">Made in</th>{cities.map((c) => <th scope="col"><span>{c}</span></th>)}</tr>
+        </thead>
+        <tbody>
+          {cities.map((from, i) => (
+            <tr>
+              <th scope="row">{from}</th>
+              {score[i].map((v) => v === null ? <td class="same"><span class="sr">same city</span></td> : <td class:list={{ strong: v >= 0.5 }} style={`--v: ${Math.round((Math.max(0, v) / 0.8) * 100)}%`}>{text(v)}</td>)}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <figcaption>How well each model put the places of another city in order. 1 means the same order as the residents there, and 0 means no relation at all.</figcaption>
+  </figure>
+
+  <h2>What we found</h2>
+  <p>Most models did badly away from home. Accra and Tema worked for each other, and so did Beira and Chimoio, though less well. Being in the same country was not enough: Nairobi and Kisumu did not get along nearly as well.</p>
+  <p>The obvious explanation is that a new city looks different. That was not it. The models made no more mistakes on places that looked new to them than on places that looked familiar. The residents of the other city simply judged similar places differently.</p>
+  <p>So you still have to ask people, but you can ask fewer of them:</p>
+  <ol class="steps">
+    <li>Collect 500 answers from residents of the new city.</li>
+    <li>Test the models of the other cities on them, and keep the one that agrees most.</li>
+    <li>Train that model further on the same 500 answers.</li>
+  </ol>
+  <p>This got 61% of the way to a model trained on everything we had for that city. Starting from nothing with the same 500 answers got 36% of the way. Mixing several cities into one model did not beat picking one city well. And once there are several thousand local answers, a purely local model is about as good.</p>
+
+  <h2>What to keep in mind</h2>
+  <p>Seven cities is not many, and only Mumbai is outside Africa. The groups of residents also differed in age, gender and education, so part of the disagreement between cities may come from who took part.</p>
+
+  <Fragment slot="links">
+    <li><a href="https://github.com/enzocampomanesv/where-to-transfer">Code and results</a><span class="quiet">GitHub</span></li>
+    <li><a href="https://doi.org/10.5281/zenodo.23910257">The residents' answers, images and trained models</a><span class="quiet">Zenodo</span></li>
+  </Fragment>
+</Story>

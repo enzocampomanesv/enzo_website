@@ -1,0 +1,34 @@
+---
+// A longer page about one project. The text of each page is in src/pages/projects/.
+import Head from '../components/Head.astro';
+import Header from '../components/Header.astro';
+import Picture from '../components/Picture.astro';
+import { projects, bySlug } from '../data/projects.js';
+const { slug, about, lead, team, draft } = Astro.props;
+const project = bySlug[slug];
+const others = projects.filter((p) => p.page && p.slug !== slug);
+---
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head><Head title={`${project.name}, Enzo Campomanes`} about={about} path={`/projects/${slug}/`} /></head>
+  <body class="story">
+    <Header home="/" />
+    <main>
+      <div class="banner"><Picture project={project} /></div>
+      <h1>{project.name}</h1>
+      <p class="quiet">{project.years}, {project.tie}</p>
+      <p class="lead">{lead}</p>
+      <slot />
+      <h2>Read more</h2>
+      {draft && <p>The paper about this is not published yet, so details can still change.</p>}
+      <ul class="lines"><slot name="links" /></ul>
+      <p class="quiet">{team}</p>
+      <h2>Other parts of my PhD</h2>
+      <div class="made">{others.map((p) => <a href={`/projects/${p.slug}/`}><Picture project={p} /><span>{p.name}</span></a>)}</div>
+      <p><a href="/#projects">All projects</a></p>
+    </main>
+    <script>
+      import '../scripts/theme.js';
+    </script>
+  </body>
+</html>

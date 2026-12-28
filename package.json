@@ -8,6 +8,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "test": "node tests/browser.mjs",
+    "share": "node scripts/share-picture.mjs",
     "deploy": "astro build && wrangler deploy"
   },
   "dependencies": {
