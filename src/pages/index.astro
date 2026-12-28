@@ -4,12 +4,12 @@ import Header from '../components/Header.astro';
 import Flight from '../components/Flight.astro';
 import Panel from '../components/Panel.astro';
 import Picture from '../components/Picture.astro';
-import { projects } from '../data/projects.js';
-import { short } from '../data/cv.js';
+import { projects, bySlug } from '../data/projects.js';
+import { cities } from '../data/cv.js';
 import { papers, links } from '../data/site.js';
 import world from '../data/world.json';
 const label = (x, y, anchor, name, years) => ({ x, y, anchor, name, years });
-const cities = [label(world.E[0] - 16, world.E[1] - 4, 'end', 'Enschede', '2020 to now'), label(world.C[0] + 16, world.C[1] + 2, 'start', 'Cebu', '2014 to 2020')];
+const marks = [label(world.E[0] - 16, world.E[1] - 4, 'end', 'Enschede', '2020 to now'), label(world.C[0] + 16, world.C[1] + 2, 'start', 'Cebu', '2014 to 2020')];
 const about = 'Enzo Campomanes maps poverty in Africa using AI and satellite images. Projects, publications and CV.';
 ---
 <!doctype html>
@@ -44,12 +44,34 @@ const about = 'Enzo Campomanes maps poverty in Africa using AI and satellite ima
         <path d={world.route} fill="none" stroke="var(--ink)" stroke-width="2.6" stroke-dasharray="2 8" stroke-linecap="round" />
         {[world.C, world.E].map(([x, y]) => <circle cx={x} cy={y} r="7" fill="var(--orange-roof)" stroke="var(--ink)" stroke-width="3" />)}
         <g fill="var(--ink)" class="plane"><animateMotion dur="14s" repeatCount="indefinite" rotate="auto" path={world.route} /><path d="M26 0C26 -3 20 -4 14 -4H5L-6 -21H-12L-6 -4H-16L-21 -11H-25L-22 0L-25 11H-21L-16 4H-6L-12 21H-6L5 4H14C20 4 26 3 26 0z" /></g>
-        {cities.map((c) => <text x={c.x} y={c.y} text-anchor={c.anchor}>{c.name}<tspan x={c.x} dy="20">{c.years}</tspan></text>)}
+        {marks.map((c) => <text x={c.x} y={c.y} text-anchor={c.anchor}>{c.name}<tspan x={c.x} dy="20">{c.years}</tspan></text>)}
       </svg>
-      <div class="wrap world-key"><span><strong>Enschede</strong><br />2020 to now</span><span><strong>Cebu</strong><br />2014 to 2020</span></div>
       <section id="cv" class="wrap">
         <h2>Jobs and degrees</h2>
-        <ul class="lines jobs">{short.map((j) => <li><span class="quiet">{j.years}</span><strong>{j.role}</strong><span>{j.place}</span></li>)}</ul>
+        <div class="cities">
+          {cities.map((c) => (
+            <section>
+              <h3>{c.name} <span class="quiet">{c.note}</span></h3>
+              <ol>
+                {c.items.map((j) => (
+                  <li class:list={['post', { many: j.projects?.length > 1 }]}>
+                    <div class="made">
+                      {j.projects?.map((slug) => (
+                        <a href={`#${slug}`} data-open={slug}><Picture project={bySlug[slug]} /><span>{bySlug[slug].name}</span></a>
+                      ))}
+                    </div>
+                    <div>
+                      <p class="quiet">{j.years}</p>
+                      <h4>{j.role}</h4>
+                      <p>{j.place}</p>
+                      {j.did && <p class="did">{j.did}</p>}
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </section>
+          ))}
+        </div>
         <p class="more"><a href="/cv/">The full CV, on a page you can print</a></p>
       </section>
     </main>

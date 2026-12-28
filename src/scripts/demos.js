@@ -4,39 +4,86 @@ import { SP, TOWN, DUEL, X4, dotp, learn, SAY, alt } from '../lib/voter.js';
 import loudness from '../data/loudness.json';
 
 const $ = (q, el) => el.querySelector(q);
-const calm = matchMedia('(prefers-reduced-motion: reduce)');
 
+// Each clip is downloaded when it is first played. Web Audio plays it, because the host
+// does not serve files in parts and Safari refuses to stream audio without that.
 export function sound(root) {
   let place = 'venice';
-  let at = -1;
-  let timer;
+  let state = 'idle'; // idle, loading or playing
+  let context, source, frame;
+  const clips = {};
   const play = $('[data-play]', root);
-  const draw = () => {
+  const where = $('[data-where]', root);
+  const line = () => $(`[data-place="${place}"]`, root).dataset.line;
+  const draw = (at) => {
     $('[data-all]', root).setAttribute('d', wave(loudness[place], 71));
     $('[data-now]', root).setAttribute('d', wave(loudness[place], at));
-    play.textContent = at >= 0 ? 'Stop' : 'Play';
+    play.textContent = { idle: 'Play', loading: 'Loading', playing: 'Stop' }[state];
   };
   const stop = () => {
-    clearInterval(timer);
-    at = -1;
-    draw();
+    cancelAnimationFrame(frame);
+    if (source) {
+      source.onended = null;
+      source.stop();
+      source = null;
+    }
+    state = 'idle';
+    draw(-1);
+  };
+  const load = async (id) => {
+    const answer = await fetch(`/sound/${id}.mp3`);
+    if (!answer.ok) throw new Error(answer.status);
+    return context.decodeAudioData(await answer.arrayBuffer());
+  };
+  const start = async () => {
+    const id = place;
+    state = 'loading';
+    where.textContent = line();
+    draw(-1);
+    try {
+      // so that an iPhone on silent still plays it
+      if (navigator.audioSession) navigator.audioSession.type = 'playback';
+      context ??= new AudioContext();
+      const awake = context.resume(); // has to be asked for during the click itself
+      clips[id] ??= load(id).catch((e) => {
+        delete clips[id];
+        throw e;
+      });
+      const clip = await clips[id];
+      await awake;
+      if (state !== 'loading' || place !== id) return; // stopped or changed while loading
+      source = context.createBufferSource();
+      source.buffer = clip;
+      source.connect(context.destination);
+      source.onended = stop;
+      source.start();
+      state = 'playing';
+      const from = context.currentTime;
+      const tick = () => {
+        draw(Math.min(71, Math.floor(((context.currentTime - from) / clip.duration) * 72)));
+        frame = requestAnimationFrame(tick);
+      };
+      tick();
+    } catch {
+      if (place !== id) return;
+      stop();
+      where.textContent = 'The sound did not load. Please try again.';
+    }
   };
   root.addEventListener('click', (e) => {
     const chip = e.target.closest('[data-place]');
     if (chip) {
+      const go = state !== 'idle';
+      stop();
       place = chip.dataset.place;
       root.querySelectorAll('[data-place]').forEach((c) => c.setAttribute('aria-pressed', c === chip));
-      $('[data-where]', root).textContent = chip.dataset.line;
-      stop();
-    } else if (e.target === play) {
-      if (at >= 0) return stop();
-      at = calm.matches ? 71 : 0;
-      draw();
-      if (!calm.matches) timer = setInterval(() => (++at > 71 ? stop() : draw()), 110);
-    }
+      where.textContent = line();
+      if (go) start();
+      else draw(-1);
+    } else if (e.target === play) state === 'idle' ? start() : stop();
   });
   addEventListener('panel-closed', stop);
-  draw();
+  draw(-1);
 }
 
 const ECHO = [74, 79, 71, 77, 82, 75, 70, 78, 76, 81, 73, 77, 80, 72, 78, 75, 79, 41, 36, 43, 38, 34, 40, 37, 42, 35, 39, 36];

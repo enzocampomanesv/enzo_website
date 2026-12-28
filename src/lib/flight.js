@@ -44,6 +44,8 @@ export function createFlight(cv) {
     objs = [],
     T = 90,
     add = (o) => objs.push(Object.assign({ m: 0 }, o));
+  // Radar change detection: a city block where the houses are gone
+  const cleared = (x, z) => x > 3690 && x < 3960 && z > 370 && z < 640;
   const md = (n, m) => ((n % m) + m) % m;
   for (let i = -14; i < 74; i++)
     for (let j = 0; j < 26; j++) {
@@ -63,7 +65,8 @@ export function createFlight(cv) {
           c = X > 4810 && X < 5090 && Z > 590 && Z < 870 ? 'soil' : 'sand';
           h = 0;
         }
-      } else if (X > 2680) c = i % 4 === 1 || j % 4 === 2 ? 'road' : u < 0.13 ? 'grass' : u < 0.55 ? 'pave' : 'pave2';
+      } else if (cleared(X, Z)) c = u < 0.3 ? 'sand' : 'dirt';
+      else if (X > 2680) c = i % 4 === 1 || j % 4 === 2 ? 'road' : u < 0.13 ? 'grass' : u < 0.55 ? 'pave' : 'pave2';
       else if (X > 1780) c = Math.hypot(X - 2220, Z - 480) < 120 ? 'dirt' : u < 0.2 ? 'leaf' : u < 0.6 ? 'grass' : 'grass2';
       else if (X > 900) {
         e = Math.abs(X - river(Z));
@@ -85,10 +88,23 @@ export function createFlight(cv) {
       if (md(ti, 6) === 5 || tj % 7 === 6 || (x > 150 && x < 390 && z > 250 && z < 620)) continue;
       const k = md(Math.floor(ti / 6) * 2 + Math.floor(tj / 7) * 3, 5);
       if (k !== 1 && k !== 3)
-        add({ k: 'crop', x: x + R(i + j * 9) * 6, z, s: 0.8 + 0.4 * R(i * 3 + j), c: k === 3 ? 'gold' : 'maize' });
+        add({
+          k: 'crop',
+          x: x + R(i + j * 9) * 6,
+          z,
+          s: 0.8 + 0.4 * R(i * 3 + j),
+          c: k === 3 ? 'gold' : 'maize',
+        });
     }
   for (let i = 0; i < 9; i++)
-    for (let j = 0; j < 7; j++) add({ k: 'crop', x: 4826 + i * 32, z: 580 + j * 42, s: 0.9 + 0.4 * R(i * 3 + j), c: 'maize' });
+    for (let j = 0; j < 7; j++)
+      add({
+        k: 'crop',
+        x: 4826 + i * 32,
+        z: 580 + j * 42,
+        s: 0.9 + 0.4 * R(i * 3 + j),
+        c: 'maize',
+      });
   const house = (x, z, n, b = 1) =>
       add({
         k: 'house',
@@ -132,14 +148,19 @@ export function createFlight(cv) {
     if (Math.hypot(x - 2220, z - 480) > 150) tree(x, z, i + 7);
   }
   for (let i = 0; i < 8; i++)
-    add({ k: 'stall', x: 2145 + (i % 4) * 48, z: 440 + Math.floor(i / 4) * 80, c: ['r1', 'water', 'gold', 'r2'][(i * 3) % 4] });
+    add({
+      k: 'stall',
+      x: 2145 + (i % 4) * 48,
+      z: 440 + Math.floor(i / 4) * 80,
+      c: ['r1', 'water', 'gold', 'r2'][(i * 3) % 4],
+    });
   for (let i = 30; i < 45; i++)
     for (let j = 0; j < 17; j++) {
       if (i % 4 === 1 || j % 4 === 2) continue;
       const x = i * T - 45,
         z = 145 + j * T,
         u = R(i * 3 + j * 17);
-      if (x < 2700 || x > coast(z) - 70) continue;
+      if (x < 2700 || x > coast(z) - 70 || cleared(x, z)) continue;
       const mid = Math.exp(-(((x - 3420) / 330) ** 2 + ((z - 980) / 420) ** 2));
       if (u < 0.12) {
         tree(x - 18, z, i + j);
@@ -159,7 +180,13 @@ export function createFlight(cv) {
         if (u > 0.5) tree(x + 30, z - 20, i + j * 3);
       }
     }
-  for (let i = 0; i < 4; i++) add({ k: 'boat', x: [4330, 4560, 4680, 4470][i], z: [420, 330, 1150, 900][i], p: R(i) * 6 });
+  for (let i = 0; i < 4; i++)
+    add({
+      k: 'boat',
+      x: [4330, 4560, 4680, 4470][i],
+      z: [420, 330, 1150, 900][i],
+      p: R(i) * 6,
+    });
   for (let i = 0; i < 14; i++)
     add({
       k: 'car',
@@ -187,6 +214,7 @@ export function createFlight(cv) {
     [1330, 290, -300],
     [2260, 290, -300],
     [3380, 330, -380],
+    [3790, 300, -330],
     [4600, 290, -300],
   ];
   const S = {
@@ -373,7 +401,7 @@ export function createFlight(cv) {
       ]);
     }
     /* sound rings on the sea */
-    if (cx > 3600)
+    if (cx > 4000)
       for (let i = 0; i < 4; i++) {
         const q = (t * 0.28 + i / 4) % 1,
           x = 4560,

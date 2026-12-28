@@ -21,7 +21,7 @@ const places = [['venice', 'Venice', 'Venice on a September morning.'], ['times_
           <div data-demo="sound">
             <div class="chips">{places.map(([id, name, line], i) => <button type="button" class="chip" data-place={id} data-line={line} aria-pressed={i === 0 ? 'true' : 'false'}>{name}</button>)}</div>
             <p class="row"><button type="button" class="main" data-play>Play</button><span data-where aria-live="polite">{places[0][2]}</span></p>
-            <p class="small">The shape is the loudness of a real generated clip. The sound itself is coming later.</p>
+            <p class="small">Simple rules turn the land cover, climate, month and hour of a place into a short description, and Stable Audio Open makes the sound. These clips are from an early version.</p>
           </div>
         )}
         {p.demo === 'radar' && (

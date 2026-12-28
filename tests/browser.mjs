@@ -5,7 +5,11 @@ import { preview } from 'astro';
 import { mkdirSync } from 'node:fs';
 
 mkdirSync('tests/shots', { recursive: true });
-const server = await preview({ root: '.', server: { port: 4391 }, logLevel: 'error' });
+const server = await preview({
+  root: '.',
+  server: { port: 4391 },
+  logLevel: 'error',
+});
 const base = `http://localhost:${server.port}/`;
 const browser = await chromium.launch({ channel: 'chrome' });
 let failed = 0;
@@ -14,7 +18,10 @@ const ok = (name, pass, extra = '') => {
   console.log(`${pass ? 'pass' : 'FAIL'} ${name} ${pass ? '' : extra}`);
 };
 async function page(width, height, path = '', options = {}) {
-  const context = await browser.newContext({ viewport: { width, height }, ...options });
+  const context = await browser.newContext({
+    viewport: { width, height },
+    ...options,
+  });
   const p = await context.newPage();
   p.on('pageerror', (e) => ok(`no script error (${width}x${height})`, false, e.message));
   p.on('console', (m) => m.type() === 'error' && ok(`no console error (${width}x${height})`, false, m.text()));
@@ -25,7 +32,10 @@ const stopTop = (p, i) =>
   p.evaluate((i) => {
     const s = document.querySelector('#flight'),
       n = s.querySelectorAll('.stop').length - 1;
-    scrollTo({ top: s.offsetTop + (i * (s.offsetHeight - innerHeight)) / n, behavior: 'instant' });
+    scrollTo({
+      top: s.offsetTop + (i * (s.offsetHeight - innerHeight)) / n,
+      behavior: 'instant',
+    });
   }, i);
 
 // 1. The first screen fits: greeting, satellite and ground, on many window sizes
@@ -78,7 +88,7 @@ const fits = [
 // 2. Scrolling flies through every stop, and markers sit in the picture
 const flight = (async () => {
   const p = await page(1280, 720, '?test&hour=13');
-  const names = ['Hello', 'crops', 'water', 'market', 'livable', 'made'];
+  const names = ['Hello', 'crops', 'water', 'market', 'livable', 'disappear', 'made'];
   for (let i = 0; i < names.length; i++) {
     await stopTop(p, i);
     await p.waitForTimeout(1500);
@@ -148,10 +158,22 @@ const panel = (async () => {
   await p.locator('.tile[data-open="overhear"]').click();
   await p.getByRole('button', { name: 'Shinjuku' }).click();
   await p.locator('[data-play]').click();
-  ok('sound plays', (await p.locator('[data-play]').innerText()) === 'Stop');
-  await p.waitForTimeout(1500);
+  await p
+    .waitForFunction(() => document.querySelector('[data-play]').textContent === 'Stop', null, { timeout: 8000 })
+    .catch(() => ok('sound starts', false));
+  const drawn = () => p.locator('[data-now]').getAttribute('d');
+  const early = (await drawn()).length;
+  await p.waitForTimeout(2500);
+  ok('sound moves along', (await drawn()).length > early);
+  await p.getByRole('button', { name: 'Venice' }).click();
+  await p
+    .waitForFunction(() => document.querySelector('[data-play]').textContent === 'Stop', null, { timeout: 8000 })
+    .catch(() => ok('changing place keeps playing', false));
   ok('loudness is drawn', ((await p.locator('[data-all]').getAttribute('d')) ?? '').length > 100);
   await p.screenshot({ path: 'tests/shots/panel-overhear.png' });
+  await p.locator('.close').click();
+  await p.waitForTimeout(200);
+  ok('closing stops the sound', (await p.locator('[data-play]').textContent()) === 'Play');
   await p.goto(base + '#city-flood-maps');
   await p.reload();
   ok(
@@ -176,6 +198,8 @@ const looks = (async () => {
   const f = await page(1280, 720);
   await f.screenshot({ path: 'tests/shots/full.png', fullPage: true });
   ok('email link', (await f.locator('#contact a[href^="mailto:"]').count()) === 1);
+  await f.locator('#cv').screenshot({ path: 'tests/shots/jobs.png' });
+  ok('seven jobs and degrees', (await f.locator('.post').count()) === 7);
   await f.locator('#theme').click();
   ok('light theme', (await f.locator('html').getAttribute('data-theme')) === 'light');
   await f.locator('#projects').scrollIntoViewIfNeeded();
@@ -193,13 +217,18 @@ const looks = (async () => {
   ok('CV fits a phone', await cp.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   await cp.screenshot({ path: 'tests/shots/cv-phone.png' });
   await cp.context().close();
-  const m = await page(390, 780, '?test&hour=13', { hasTouch: true, isMobile: true });
+  const m = await page(390, 780, '?test&hour=13', {
+    hasTouch: true,
+    isMobile: true,
+  });
   await stopTop(m, 4);
   await m.waitForTimeout(1500);
   await m.screenshot({ path: 'tests/shots/phone-stop.png' });
   await m.locator('.stop.on .open').first().tap();
   await m.waitForTimeout(300);
   await m.screenshot({ path: 'tests/shots/phone-panel.png' });
+  await m.goto(base + '#cv');
+  await m.locator('#cv').screenshot({ path: 'tests/shots/jobs-phone.png' });
   ok('phone has no sideways scroll', await m.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   await m.context().close();
   const c = await page(1280, 720, '', { reducedMotion: 'reduce' });
