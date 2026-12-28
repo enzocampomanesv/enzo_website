@@ -11,7 +11,7 @@ const stage = $('.stage', section);
 const words = $$('.stop', section);
 const legs = $$('[data-leg]', section);
 const pins = $$('.pin', section).map((el) => ({ el, stop: +el.dataset.stop, at: el.dataset.at.split(',').map(Number) }));
-const flight = createFlight($('canvas', section));
+const flight = createFlight($('canvas', section), $('.sat', section));
 const last = words.length - 1;
 let current = -1;
 

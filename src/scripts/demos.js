@@ -125,7 +125,7 @@ export function radar(root) {
 }
 
 const townSvg = (t) =>
-  `<svg viewBox="0 0 480 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M-9 -9H490V350H-9z" fill="var(--ground)"/><g fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="${t.rv}" stroke="var(--road)" stroke-width="${t.rw}"/><path d="${t.riv}" stroke="var(--river)" stroke-width="46"/><path d="${t.rh}" stroke="var(--road)" stroke-width="${t.rw}"/></g><path d="${t.sh}" fill="#06101f" fill-opacity=".38"/><path d="${t.h1}" fill="var(--orange-roof)"/><path d="${t.h2}" fill="var(--cream-roof)"/><path d="${t.h3}" fill="var(--brick)"/><path d="${t.hd}" fill="#3a1408" fill-opacity=".2"/><path d="${t.ts}" fill="#06101f" fill-opacity=".3"/><path d="${t.tr}" fill="var(--tree)"/><path d="${t.th}" fill="var(--tree-light)"/></svg>`;
+  `<svg viewBox="0 0 480 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M-9 -9H490V350H-9z" fill="var(--ground)"/><g fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="${t.rv}" stroke="var(--road)" stroke-width="${t.rw}"/><path d="${t.riv}" stroke="var(--river)" stroke-width="46"/><path d="${t.rh}" stroke="var(--road)" stroke-width="${t.rw}"/></g><path d="${t.sh}" fill="#06101f" fill-opacity=".38"/><path d="${t.h1}" fill="var(--brick)"/><path d="${t.h2}" fill="var(--cream-roof)"/><path d="${t.h3}" fill="var(--orange-roof)"/><path d="${t.hd}" fill="#3a1408" fill-opacity=".2"/><path d="${t.ts}" fill="#06101f" fill-opacity=".3"/><path d="${t.tr}" fill="var(--tree)"/><path d="${t.th}" fill="var(--tree-light)"/></svg>`;
 
 export function voter(root) {
   const box = $('[data-demo]', root);

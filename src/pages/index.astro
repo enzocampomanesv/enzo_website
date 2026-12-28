@@ -41,9 +41,9 @@ const about = 'Enzo Campomanes maps poverty in Africa using AI and satellite ima
       <svg id="world" viewBox={`0 0 1200 ${world.H}`} role="img" aria-label="World map with a flight path from Cebu in the Philippines to Enschede in the Netherlands">
         <path d={world.land} fill="var(--land)" />
         <path id="night" d="M0 0" fill="#040b18" fill-opacity=".42" />
-        <path d={world.route} fill="none" stroke="var(--ink)" stroke-width="2.6" stroke-dasharray="2 8" stroke-linecap="round" />
-        {[world.C, world.E].map(([x, y]) => <circle cx={x} cy={y} r="7" fill="var(--orange-roof)" stroke="var(--ink)" stroke-width="3" />)}
-        <g fill="var(--ink)" class="plane"><animateMotion dur="14s" repeatCount="indefinite" rotate="auto" path={world.route} /><path d="M26 0C26 -3 20 -4 14 -4H5L-6 -21H-12L-6 -4H-16L-21 -11H-25L-22 0L-25 11H-21L-16 4H-6L-12 21H-6L5 4H14C20 4 26 3 26 0z" /></g>
+        <path d={world.route} fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" />
+        {[world.C, world.E].map(([x, y]) => <circle cx={x} cy={y} r="6" fill="var(--orange)" />)}
+        <circle r="5" fill="var(--ink)" class="plane"><animateMotion dur="14s" repeatCount="indefinite" path={world.route} /></circle>
         {marks.map((c) => <text x={c.x} y={c.y} text-anchor={c.anchor}>{c.name}<tspan x={c.x} dy="20">{c.years}</tspan></text>)}
       </svg>
       <section id="cv" class="wrap">

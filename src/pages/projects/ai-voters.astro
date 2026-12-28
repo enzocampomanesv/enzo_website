@@ -15,8 +15,8 @@ const houses = Array.from({ length: 100 }, (_, i) => ({ x: (i % 20) * 32 + 4, y:
   <p>Then we trained one model on the residents' answers, one on the planners', and one on both. I call them AI-voters. They look at free radar images from the Sentinel-1 satellites, and they voted on the rest of the city.</p>
 
   <figure>
-    <svg viewBox="0 0 640 172" role="img" aria-label="100 houses, 82 of them orange">
-      {houses.map((h) => <path d={`M${h.x} ${h.y + 12}l12 -11l12 11v15h-24z`} fill={h.planners ? 'var(--orange-roof)' : 'var(--river)'} />)}
+    <svg viewBox="0 0 640 172" role="img" aria-label="100 squares, 82 of them orange">
+      {houses.map((h) => <path d={`M${h.x} ${h.y}h24v24h-24z`} fill={h.planners ? 'var(--orange-roof)' : 'var(--river)'} />)}
     </svg>
     <figcaption>If the area were 100 places, the planners' model would score the <b class="key planners">82 orange ones</b> as more livable than the residents' model does. It would not for the <b class="key residents">18 blue ones</b>.</figcaption>
   </figure>

@@ -2,27 +2,19 @@
 const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
 const mix = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
 
-// hour, sky at the top, sky at the horizon, unseen land, far land, stars, city lights
+// hour, sky at the top, sky at the horizon, ground, stars
 const HOURS = [
-  [0, '#0c1a30', '#27507f', '#15294a', '#1a3358', 1, 1],
-  [5, '#0c1a30', '#27507f', '#15294a', '#1a3358', 1, 1],
-  [6.3, '#2b3767', '#e79a80', '#3a4069', '#4a4c74', 0.25, 0.8],
-  [8, '#1c5288', '#a9cfe6', '#3a658f', '#4c7a9f', 0, 0],
-  [12, '#15508a', '#8cc4ea', '#3b6d99', '#4b7ea8', 0, 0],
-  [17, '#1c5088', '#b5cfdc', '#3a658f', '#4c7a9f', 0, 0],
-  [19, '#33306a', '#f0945f', '#3b3763', '#4d4270', 0.15, 0.8],
-  [20.5, '#141f42', '#5a5488', '#1c2b50', '#263962', 0.8, 1],
-  [22, '#0c1a30', '#27507f', '#15294a', '#1a3358', 1, 1],
-  [24, '#0c1a30', '#27507f', '#15294a', '#1a3358', 1, 1],
-].map(([h, top, hor, dim, ground, stars, lights]) => ({
-  h,
-  top: hex(top),
-  hor: hex(hor),
-  dim: hex(dim),
-  ground: hex(ground),
-  stars,
-  lights,
-}));
+  [0, '#070f1e', '#1f3a5c', '#0b1628', 1],
+  [5, '#070f1e', '#1f3a5c', '#0b1628', 1],
+  [6.3, '#141d38', '#b9796a', '#141d33', 0.25],
+  [8, '#14293f', '#8ba3b4', '#14263a', 0],
+  [12, '#15304a', '#93adbd', '#152a3e', 0],
+  [17, '#152b43', '#a3aeb0', '#15273b', 0],
+  [19, '#17193a', '#d07a4e', '#161a33', 0.15],
+  [20.5, '#0c142b', '#4d4a70', '#0f172e', 0.8],
+  [22, '#070f1e', '#1f3a5c', '#0b1628', 1],
+  [24, '#070f1e', '#1f3a5c', '#0b1628', 1],
+].map(([h, top, hor, ground, stars]) => ({ h, top: hex(top), hor: hex(hor), ground: hex(ground), stars }));
 
 export const clock = (d = new Date()) => d.getHours() + d.getMinutes() / 60;
 
@@ -33,7 +25,7 @@ export function skyAt(hour) {
   const t = (hour - a.h) / (b.h - a.h);
   const n = (k) => a[k] + (b[k] - a[k]) * t;
   const c = (k) => mix(a[k], b[k], t);
-  return { top: c('top'), hor: c('hor'), dim: c('dim'), ground: c('ground'), stars: n('stars'), lights: n('lights') };
+  return { top: c('top'), hor: c('hor'), ground: c('ground'), stars: n('stars') };
 }
 
 // Where the sun or the moon stands: x from 0 (rising) to 1 (setting), up from 0 (horizon) to 1.

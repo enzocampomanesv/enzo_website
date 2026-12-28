@@ -1,6 +1,6 @@
 # Enzo Campomanes' website
 
-A static site built with [Astro](https://astro.build). The opening landscape is drawn live on a canvas and follows the visitor's clock.
+A static site built with [Astro](https://astro.build). The opening landscape is a made-up laser scan, drawn live as points with WebGL, and follows the visitor's clock.
 
 Live at https://enzo.enzocampomanes.workers.dev
 
