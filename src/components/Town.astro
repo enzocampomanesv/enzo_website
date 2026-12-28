@@ -1,6 +1,6 @@
 ---
-// A neighbourhood seen from above. Pass the result of town(). score: true colours the houses as on a finished map.
+// A neighbourhood seen from above. Pass the result of town().
 import { townSvg } from '../lib/draw.js';
-const { t, score } = Astro.props;
+const { t } = Astro.props;
 ---
-<svg class:list={['town', { score }]} viewBox="0 0 480 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true" set:html={townSvg(t)} />
+<svg class="town" viewBox="0 0 480 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true" set:html={townSvg(t)} />

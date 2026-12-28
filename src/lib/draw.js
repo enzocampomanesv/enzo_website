@@ -73,7 +73,10 @@ export function town({ t, d, o, w, s, gap, zones }) {
     h1: '',
     h2: '',
     h3: '',
-    hd: '',
+    low: '', // shaded half of a pitched roof
+    rim: '', // sunlit edge of a roof
+    lamp: '',
+    lot: '',
     gone: '',
     ts: '',
     tr: '',
@@ -91,9 +94,20 @@ export function town({ t, d, o, w, s, gap, zones }) {
   const tree = (x, y, r) => {
     if (wet(x, y, 27)) return;
     const [a, b] = W(x, y);
-    o1.ts += oval(a + r * 0.7, b + r * 0.55, r, r);
-    o1.tr += oval(a, b, r, r);
-    o1.th += oval(a - r * 0.25, b - r * 0.3, r * 0.5, r * 0.5);
+    // uneven crowns, lit from the top right like everything else
+    const crown = (cx, cy, k, turn) => {
+      const p = range(9).map((i) => {
+        const v = (i / 9) * 6.2832,
+          q = k * (1 + 0.17 * Math.sin(v * 3 + turn) + 0.09 * Math.sin(v * 4 + turn * 2));
+        return [cx + Math.cos(v) * q, cy + Math.sin(v) * q];
+      });
+      const mid = (i) => [0, 1].map((n) => f1((p[i % 9][n] + p[(i + 1) % 9][n]) / 2)).join(' ');
+      return `M${mid(8)}` + p.map((v, i) => `Q${f1(v[0])} ${f1(v[1])} ${mid(i)}`).join('') + 'z';
+    };
+    const turn = x * 0.7 + y;
+    o1.ts += crown(a - r * 0.75, b + r * 0.6, r, turn);
+    o1.tr += crown(a, b, r * 1.08, turn);
+    o1.th += crown(a + r * 0.24, b - r * 0.26, r * 0.62, turn + 1);
   };
   for (let i = n0; i < nx; i++)
     for (let j = n0; j < ny; j++) {
@@ -112,13 +126,21 @@ export function town({ t, d, o, w, s, gap, zones }) {
             [x - hw, y + hh],
           ],
           poly = (p) => 'M' + p.map((v) => P(v[0], v[1])).join('L') + 'z';
-        if (gap && Math.hypot(x - gap[0], y - gap[1]) < gap[2]) o1.gone += poly(q);
-        else {
+        if (gap && Math.hypot(x - gap[0], y - gap[1]) < gap[2]) {
+          o1.gone += poly(q);
+          const e = c * 0.5;
+          o1.lot += poly([
+            [x - e, y - e],
+            [x + e, y - e],
+            [x + e, y + e],
+            [x - e, y + e],
+          ]);
+        } else {
           const z = c * (0.16 + 0.16 * R(k + 11)),
             foot = q.map((v) => W(v[0], v[1]));
           o1.sh +=
             'M' +
-            hull([...foot, ...foot.map((v) => [v[0] + z, v[1] + z * 0.8])])
+            hull([...foot, ...foot.map((v) => [v[0] - z, v[1] + z * 0.8])])
               .map((v) => f1(v[0]) + ' ' + f1(v[1]))
               .join('L') +
             'z';
@@ -126,7 +148,18 @@ export function town({ t, d, o, w, s, gap, zones }) {
             ? 0.5 + 0.3 * Math.sin(x / 74 + 1) + 0.3 * Math.cos(y / 58 + x / 160) + 0.12 * (R(k + 3) - 0.5)
             : R(k + 3);
           o1[u < 0.45 ? 'h1' : u < 0.75 ? 'h2' : 'h3'] += poly(q);
-          o1.hd += `M${P(x - hw, y)}L${P(x + hw, y)}`;
+          if (R(k + 12) < 0.72) {
+            o1.low += poly([[x - hw, y], [x + hw, y], q[2], q[3]]);
+            o1.rim += `M${P(x - hw, y)}L${P(x + hw, y)}`;
+          } else
+            o1.rim += poly([
+              [x - hw * 0.8, y - hh * 0.76],
+              [x + hw * 0.8, y - hh * 0.76],
+              [x + hw * 0.8, y + hh * 0.76],
+              [x - hw * 0.8, y + hh * 0.76],
+            ]);
+          // at night, a light at the door of some houses
+          if (R(k + 13) < 0.5) o1.lamp += dot(...W(x + hw * (R(k + 14) - 0.5), y + hh + 1.5));
         }
       } else if (!gap || Math.hypot(x - gap[0], y - gap[1]) > gap[2])
         for (let m = 0; m < Math.round(t * 5); m++)
@@ -140,4 +173,4 @@ export function town({ t, d, o, w, s, gap, zones }) {
 
 // The same neighbourhood as SVG, for the pages and for the parts drawn in the browser
 export const townSvg = (t) =>
-  `<path d="M-9 -9H490V350H-9z" fill="var(--ground)"/><g fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="${t.rv}" stroke="var(--road)" stroke-width="${t.rw}"/><path d="${t.rh}" stroke="var(--road)" stroke-width="${t.rw}"/><path d="${t.riv}" stroke="var(--bank)" stroke-width="47.5"/><path d="${t.riv}" stroke="var(--river)" stroke-width="45"/></g><path d="${t.ts}${t.sh}" fill="var(--shadow)"/><g stroke="var(--ground)" stroke-width=".7"><path d="${t.tr}" fill="var(--tree)"/><path d="${t.h1}" fill="var(--house-1)"/><path d="${t.h2}" fill="var(--house-2)"/><path d="${t.h3}" fill="var(--house-3)"/></g><path d="${t.hd}" fill="none" stroke="var(--ground)" stroke-opacity=".45" stroke-width=".9"/><path d="${t.gone}" fill="none" stroke="var(--orange)" stroke-width="1.6"/>`;
+  `<path d="M-9 -9H490V350H-9z" fill="var(--ground)"/><path d="${t.lot}" fill="var(--bare)"/><g fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="${t.rv}${t.rh}" stroke="var(--road)" stroke-width="${t.rw}"/><path d="${t.riv}" stroke="var(--bank)" stroke-width="48"/><path d="${t.riv}" stroke="var(--water)" stroke-width="45.5"/><path d="${t.riv}" stroke="var(--bank)" stroke-opacity=".35" stroke-width="28"/><path d="${t.riv}" stroke="var(--water)" stroke-width="26.8"/></g><path d="${t.ts}${t.sh}" fill="var(--shadow)"/><g class="lamps" fill="none" stroke="#ffc27a" stroke-linecap="round"><path d="${t.lamp}" stroke-opacity=".10" stroke-width="22"/><path d="${t.lamp}" stroke-opacity=".20" stroke-width="11"/></g><path d="${t.h1}" fill="var(--roof-1)"/><path d="${t.h2}" fill="var(--roof-2)"/><path d="${t.h3}" fill="var(--roof-3)"/><path d="${t.low}" fill="var(--shadow)" fill-opacity=".34"/><path d="${t.rim}" fill="none" stroke="var(--rim)" stroke-width=".9"/><path d="${t.tr}" fill="var(--tree)"/><path d="${t.th}" fill="var(--tree-lit)"/><path class="lamps" d="${t.lamp}" fill="none" stroke="#ffdf9e" stroke-linecap="round" stroke-width="2.4"/><path d="${t.gone}" fill="var(--lost)" fill-opacity=".14" stroke="var(--lost)" stroke-width="2"/>`;
