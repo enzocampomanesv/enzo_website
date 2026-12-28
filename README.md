@@ -1,0 +1,17 @@
+# Enzo Campomanes' website
+
+A static site built with [Astro](https://astro.build). The opening landscape is drawn live on a canvas and follows the visitor's clock.
+
+```
+npm install
+npm run dev      # work on it, at http://localhost:4321
+npm run build    # write the finished site to dist/
+npm test         # check the built site in Chrome (run the build first)
+```
+
+- `src/data/projects.js`: every project, its text, its link and its place in the landscape
+- `src/data/site.js`: papers, jobs and links
+- `src/lib/flight.js`: the landscape
+- `src/lib/daylight.js`: colours by the hour, and day and night on the world map
+
+To see another time of day, add `?hour=18.5` to the address.

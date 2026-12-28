@@ -1,0 +1,27 @@
+---
+// The picture of one project.
+import Town from './Town.astro';
+import { town, ART } from '../lib/draw.js';
+import { TOWN } from '../lib/voter.js';
+import m from '../data/maize.json';
+const { project: p } = Astro.props;
+const towns = { town: TOWN[4], gone: town({ t: 0.25, d: 0.55, o: 0.95, w: 0, s: 4, gap: [235, 165, 82] }) };
+const art = ART[p.picture]?.();
+const v = (c) => `var(--${c})`;
+---
+{towns[p.picture] && <Town t={towns[p.picture]} />}
+{p.picture === 'maize' && (
+  <svg viewBox="0 0 640 330" preserveAspectRatio="xMidYMax slice" aria-hidden="true" style="background: var(--sky-night)">
+    <circle cx="540" cy="70" r="34" fill="#f3b562" /><path d="M0 172C110 146 220 178 350 158S550 146 640 164V230H0z" fill="var(--hill)" />
+    <path d="M0 196C160 184 420 206 640 190V330H0z" fill={m.soil} /><path d={m.far} fill={m.leafFar} /><path d={m.farC} fill="#e9b949" />
+    <path d="M0 236C200 224 460 246 640 232V330H0z" fill={m.soil2} /><path d={m.mid} fill={m.leafMid} /><path d={m.midC} fill="#f6c445" />
+    <path d="M0 286C180 276 430 296 640 282V330H0z" fill={m.soil3} /><path d={m.near} fill={m.leaf} /><path d={m.nearC} fill="#ffd257" />
+  </svg>
+)}
+{art && (
+  <svg viewBox="0 0 640 360" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round" style={`background: ${v(p.bg)}`}>
+    <path d={art.m} stroke={v(p.line)} stroke-opacity=".4" stroke-width="3" /><path d={art.f} fill={v(p.line)} fill-opacity=".2" />
+    <path class="ln" pathLength="1" d={art.l} stroke={v(p.line)} stroke-width="4.5" />
+    <path d={art.d} stroke={v(p.line)} stroke-width="11" />{art.s && <path d={art.s} fill={v(p.line)} />}<path d={art.a} stroke={v(p.accent)} stroke-width="7" />
+  </svg>
+)}

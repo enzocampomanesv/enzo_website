@@ -1,0 +1,10 @@
+---
+// home: '' on the home page, '/' elsewhere
+const { home = '' } = Astro.props;
+---
+<header id="top">
+  <a class="name" href={home + "#top"}>Enzo Campomanes</a>
+  <nav aria-label="Main"><a href={home + "#projects"}>Projects</a><a href="/cv/">CV</a><a href={home + "#contact"}>Contact</a>
+    <button type="button" id="theme" aria-label="Switch between dark and light"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="sun" d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6 19 19M5 19l1.4-1.4M17.6 6.4 19 5"></path><path class="moon" d="M20 14.5A8.5 8.5 0 1 1 9.5 4 7 7 0 0 0 20 14.5z"></path></svg></button>
+  </nav>
+</header>

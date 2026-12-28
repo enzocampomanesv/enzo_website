@@ -1,0 +1,40 @@
+---
+// One dialog that shows whichever project was opened.
+import Picture from './Picture.astro';
+import { projects } from '../data/projects.js';
+const places = [['venice', 'Venice', 'Venice on a September morning.'], ['times_square', 'Times Square', 'Times Square at dawn in May.'], ['central_park', 'Central Park', 'Central Park at dawn in May.'], ['tokyo_shinjuku', 'Shinjuku', 'Shinjuku, Tokyo, at dusk in October.'], ['levittown', 'A quiet suburb', 'Levittown, New York, on a July afternoon.'], ['mid_atlantic', 'Open Atlantic', 'The middle of the Atlantic, midday in August.']];
+---
+<dialog id="panel" aria-labelledby="panel-title">
+  <button type="button" class="close" aria-label="Close">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"></path></svg>
+  </button>
+  {projects.map((p) => (
+    <article data-project={p.slug} class:list={[p.demo]} hidden>
+      {!p.demo && <div class="pic"><Picture project={p} /></div>}
+      {p.demo === 'sound' && <div class="pic"><svg viewBox="0 0 640 300" role="img" aria-label="Loudness of the clip over time" class="chart"><path data-all fill="var(--sky)" fill-opacity=".35" /><path data-now fill="var(--sky)" /></svg></div>}
+      {p.demo === 'radar' && <div class="pic"><svg viewBox="0 0 640 300" role="img" aria-label="Radar echo for 28 satellite passes, with a lasting drop" class="chart" stroke-linecap="round" fill="none"><path data-bar stroke="var(--ink)" stroke-opacity=".22" stroke-width="20" /><path data-line stroke="var(--sky)" stroke-width="2" stroke-opacity=".6" /><path data-dots stroke="var(--sky)" stroke-width="13" /><path data-gone stroke="var(--orange)" stroke-width="13" /></svg></div>}
+      <div class="info">
+        <h2 tabindex="-1">{p.name}</h2>
+        <p class="quiet">{p.years}{p.tie && `, ${p.tie}`}</p>
+        <p>{p.text}</p>
+        {p.demo === 'sound' && (
+          <div data-demo="sound">
+            <div class="chips">{places.map(([id, name, line], i) => <button type="button" class="chip" data-place={id} data-line={line} aria-pressed={i === 0 ? 'true' : 'false'}>{name}</button>)}</div>
+            <p class="row"><button type="button" class="main" data-play>Play</button><span data-where aria-live="polite">{places[0][2]}</span></p>
+            <p class="small">The shape is the loudness of a real generated clip. The sound itself is coming later.</p>
+          </div>
+        )}
+        {p.demo === 'radar' && (
+          <div data-demo="radar">
+            <label for="pass">Each dot is one satellite pass over the same block. After which pass were the buildings gone?</label>
+            <input id="pass" type="range" min="1" max="28" value="8" />
+            <p class="row"><button type="button" class="main" data-check>After pass 8</button><span data-says aria-live="polite"></span></p>
+            <p class="small">This signal is an example I made up. The real tool reads Sentinel-1.</p>
+          </div>
+        )}
+        {p.demo === 'voter' && <div data-demo="voter"></div>}
+        {p.url ? <p><a href={p.url}>{p.link}</a></p> : <p class="quiet">{p.note ?? 'There is no public page for this.'} <a href="#contact" data-close>Ask me about it</a>.</p>}
+      </div>
+    </article>
+  ))}
+</dialog>

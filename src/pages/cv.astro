@@ -1,0 +1,50 @@
+---
+import Head from '../components/Head.astro';
+import Header from '../components/Header.astro';
+import { intro, work, education, skills, service } from '../data/cv.js';
+import { papers, links } from '../data/site.js';
+import { bySlug } from '../data/projects.js';
+const bare = (url) => url.replace('https://', '');
+---
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head><Head title="CV, Enzo Campomanes" about="CV of Enzo Campomanes, GeoAI researcher at the University of Twente." /></head>
+  <body class="cv">
+    <Header home="/" />
+    <main class="sheet">
+      <div class="top">
+        <h1>Florencio “Enzo” Campomanes V</h1>
+        <button type="button" class="main" id="print">Print or save as PDF</button>
+      </div>
+      <p class="quiet">Enschede, Netherlands. <a href={`mailto:${links.email}`}>{links.email}</a>, <a href={links.linkedin}>{bare(links.linkedin)}</a>, <a href={links.github}>{bare(links.github)}</a></p>
+      <p class="lead">{intro}</p>
+      <h2>Work</h2>
+      {work.map((j) => (
+        <section class="job">
+          <h3>{j.role}</h3>
+          <p>{j.place}, {j.town}</p>
+          <p class="quiet">{j.dates}</p>
+          <ul>{j.points.map((t) => <li>{t}</li>)}</ul>
+          <p class="see">See {j.projects.map((s, i) => <>{i > 0 && ', '}<a href={`/#${s}`}>{bySlug[s].name}</a></>)}{j.side && <>. Side project: {j.side.map((s) => <a href={`/#${s}`}>{bySlug[s].name}</a>)}</>}</p>
+        </section>
+      ))}
+      <h2>Education</h2>
+      {education.map((e) => (
+        <section class="job"><h3>{e.full ?? e.role}</h3><p>{e.place}</p><p class="quiet">{e.years}</p>{e.note && <p>{e.note}</p>}</section>
+      ))}
+      <h2>Publications</h2>
+      <ul class="refs">
+        {papers.map((p) => <li>{p.title}. {p.where}. <a href={p.url}>{bare(p.url)}</a></li>)}
+        <li>Three conference papers on LiDAR and land surface temperature (ISPRS Archives, ACRS and GEOBIA), 2015 to 2016.</li>
+      </ul>
+      <h2>Skills</h2>
+      <dl>{skills.map(([k, t]) => <><dt>{k}</dt><dd>{t}</dd></>)}</dl>
+      <h2>Mentoring and talks</h2>
+      <dl>{service.map(([k, t]) => <><dt>{k}</dt><dd>{t}</dd></>)}</dl>
+    </main>
+    <script>
+      import '../scripts/theme.js';
+      document.querySelector('#print').addEventListener('click', () => print());
+    </script>
+  </body>
+</html>
