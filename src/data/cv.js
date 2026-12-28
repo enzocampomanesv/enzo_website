@@ -46,7 +46,7 @@ export const work = [
 
 export const education = [
   { years: '2023 to 2027', role: 'PhD, GeoAI', place: 'University of Twente, Faculty ITC', note: 'Thesis: Data-centric AI for transferable livability mapping. Expected March 2027.', hide: true },
-  { years: '2020 to 2022', role: 'MSc Geoinformation Science', base: 'Enschede', did: 'My thesis on access to food in Ethiopia later became a paper. ITC Excellence Scholarship.', projects: ['food-access-in-ethiopia'], full: 'MSc Geoinformation Science and Earth Observation', place: 'University of Twente', note: 'Natural Resource Management. Thesis on access to food across urban and rural areas in Ethiopia. ITC Excellence Scholarship.' },
+  { years: '2020 to 2022', role: 'MSc Geoinformation Science', base: 'Enschede', did: 'A scholarship brought me to the Netherlands. I spent my thesis on one question: who in Ethiopia can get to a market, and who can afford the food once they are there? The answer became a paper.', projects: ['food-access-in-ethiopia'], full: 'MSc Geoinformation Science and Earth Observation', place: 'University of Twente', note: 'Natural Resource Management. Thesis on access to food across urban and rural areas in Ethiopia. ITC Excellence Scholarship.' },
   { years: '2010 to 2014', role: 'BSc Computer Science', base: 'Cebu', place: 'University of the Philippines Cebu' },
 ];
 
