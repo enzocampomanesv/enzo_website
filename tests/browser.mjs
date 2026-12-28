@@ -227,6 +227,21 @@ const looks = (async () => {
   await m.locator('.stop.on .open').first().tap();
   await m.waitForTimeout(300);
   await m.screenshot({ path: 'tests/shots/phone-panel.png' });
+  // a tap right after opening, while the script is still on a slow connection
+  const slow = await page(390, 780, 'cv/', { hasTouch: true, isMobile: true });
+  await slow.route('**/demos.*.js', async (r) => (await new Promise((d) => setTimeout(d, 1200)), r.continue()));
+  await slow.goto(base + '#overhear');
+  await slow.locator('[data-play]').tap();
+  ok(
+    'an early tap is not lost',
+    await slow
+      .waitForFunction(() => document.querySelector('[data-play]').textContent === 'Stop', null, { timeout: 8000 })
+      .then(
+        () => true,
+        () => false,
+      ),
+  );
+  await slow.context().close();
   await m.goto(base + '#cv');
   await m.locator('#cv').screenshot({ path: 'tests/shots/jobs-phone.png' });
   ok('phone has no sideways scroll', await m.evaluate(() => document.documentElement.scrollWidth <= innerWidth));

@@ -80,6 +80,7 @@ setInterval(tellTime, 30000);
 /* the project panel */
 const panel = $('#panel');
 const ready = new Set();
+addEventListener('load', () => setTimeout(() => import('./demos.js'), 1500)); // ready before most people open one
 async function open(slug) {
   const article = $(`[data-project="${CSS.escape(slug)}"]`, panel);
   if (!article) return false;
@@ -94,8 +95,14 @@ async function open(slug) {
   const demo = $('[data-demo]', article);
   if (demo && !ready.has(slug)) {
     ready.add(slug);
+    // a tap that comes before the script has arrived is kept, and repeated once it has
+    let early;
+    const keep = (e) => (early = e.target.closest('button'));
+    demo.addEventListener('click', keep);
     const demos = await import('./demos.js');
+    demo.removeEventListener('click', keep);
     demos[demo.dataset.demo](article);
+    if (early?.isConnected) early.click();
   }
   return true;
 }
