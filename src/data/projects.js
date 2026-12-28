@@ -31,12 +31,12 @@ export const projects = [
   { slug: 'city-flood-maps', name: 'City flood maps', years: '2017 to 2018', picture: 'wave', span: 4, bg: 'sky', line: 'deep', accent: 'brick', pin: [1370, 80, 520],
     text: "Flood hazard maps for Victorias City in the Philippines. I presented them to the city's chief executive and planners.", url: '', link: '' },
   { slug: 'crops-in-lidar', name: 'Crops in LiDAR', years: '2014 to 2017', picture: 'tree', span: 4, bg: 'deep', line: 'leaf', accent: 'cream', pin: [650, 100, 560],
-    text: 'My first job in Earth observation. At Phil-LiDAR 2 we mapped crops, mangroves and forests in Western Visayas (Iloilo, Negros and nearby provinces) from airborne laser scans.', url: '', link: '' },
+    text: 'My first job in Earth observation. At Phil-LiDAR 2 we mapped crops, mangroves and forests in the Philippines from airborne laser scans.', url: '', link: '' },
 ];
 
 // The stops of the flight, in order. x is where the camera hovers.
 export const stops = [
-  { id: 'crops', name: 'Crops', title: 'It started with crops', text: 'My first job in Earth observation was mapping crops in Iloilo, Negros and nearby provinces, using laser scans from a plane. Mangoes came later.', projects: ['crops-in-lidar', 'mango-pest-spotting'] },
+  { id: 'crops', name: 'Crops', title: 'It started with crops', text: 'My first job in Earth observation was mapping crops in the Philippines, using laser scans from a plane. Mangoes came later.', projects: ['crops-in-lidar', 'mango-pest-spotting'] },
   { id: 'floods', name: 'Floods', title: 'Then the water rose', text: 'I mapped which parts of a city go under, and showed the people who run it.', projects: ['city-flood-maps'] },
   { id: 'food', name: 'Food', title: 'Who can get to the market?', text: 'And once you are there, can you afford anything? That took me to the Netherlands.', projects: ['food-access-in-ethiopia', 'food-flows-in-rwanda'] },
   { id: 'cities', name: 'Cities', title: 'What makes a city livable?', text: 'My PhD combines satellite images, AI and citizen science to map livability in a way that carries over from one city to the next. Most of the work goes into the data, not the model. The radar tool is a side project.', projects: ['ai-voters', 'city-to-city-transfer', 'data-quality-check', 'radar-change-detection'] },
