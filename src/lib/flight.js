@@ -524,6 +524,7 @@ export function createFlight(cv, sat) {
     p: 0, // where the page is scrolled to, in stops
     q: null, // where the camera is: follows p like a weight on a spring
     v: 0,
+    hop: null, // a flight straight to one stop, after a click on its name
     bases: [0], // bottom of each stop's text, in pixels
     pose: [...POSE[0]],
     xb: 2100,
@@ -589,7 +590,16 @@ export function createFlight(cv, sat) {
       S.v = (S.v - w * k) * fade;
       S.q = Math.max(0, Math.min(POSE.length - 1, S.p + (d + k) * fade));
     }
-    if (S.onmove) S.onmove(S.q);
+    // During a hop, S.q is already at the new stop. What is left of the way there fades out.
+    const hop = S.hop;
+    let rest = 0;
+    if (hop) {
+      hop.t += Math.max(0, Math.min(0.25, gap / 1000)) / hop.time;
+      const h = Math.min(1, hop.t);
+      rest = 1 - h * h * h * (h * (h * 6 - 15) + 10);
+      if (h === 1 || still) S.hop = null;
+    }
+    if (S.onmove && (!hop || hop.t > 0.45)) S.onmove(S.q);
     const i0 = Math.min(POSE.length - 2, Math.floor(S.q)),
       u = Math.min(1, Math.max(0, (S.q - i0 - 0.1) / 0.8)),
       e = u * u * (3 - 2 * u);
@@ -599,10 +609,18 @@ export function createFlight(cv, sat) {
       const lift = i === 1 ? Math.sin(Math.PI * e) * 70 : 0;
       S.pose[i] = POSE[i0][i] + (POSE[i0 + 1][i] - POSE[i0][i]) * e + lift;
     }
+    S.flood = Math.max(0, 1 - Math.abs(S.q - 2));
+    if (hop) {
+      hop.way ??= [...S.pose, S.base, S.flood].map((v, i) => hop.from[i] - v);
+      for (let i = 0; i < 3; i++) S.pose[i] += hop.way[i] * rest;
+      S.pose[1] += Math.sin(Math.PI * rest) * Math.min(150, Math.abs(hop.way[0]) * 0.07);
+      S.base += hop.way[3] * rest;
+      S.flood += hop.way[4] * rest;
+    }
     const cx = S.pose[0] + (still ? 0 : Math.sin(t * 0.16) * 45),
       ch = S.pose[1],
       cz = S.pose[2],
-      flood = Math.max(0, 1 - Math.abs(S.q - 2));
+      flood = S.flood;
     // the horizon sits just below the text (S.base, in pixels), so greeting, satellite and ground all fit
     S.hz = Math.max(H * 0.4, Math.min(H * 0.66, S.base + Math.max(56, H * 0.1)));
     const far = 1700,
@@ -688,6 +706,13 @@ export function createFlight(cv, sat) {
     stop() {
       S.on = false;
       cancelAnimationFrame(S.id);
+    },
+    // straight from where the camera is now to a stop, without passing the ones in between
+    hop(stop) {
+      if (S.q === null) return;
+      S.hop = { t: 0, from: [...S.pose, S.base, S.flood ?? 0], time: 1.2 + 0.25 * Math.min(4, Math.abs(stop - S.q)) };
+      S.p = S.q = stop;
+      S.v = 0;
     },
     steer(px) {
       S.mouse = px;

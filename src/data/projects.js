@@ -28,7 +28,7 @@ export const projects = [
   { slug: 'food-access-in-ethiopia', name: 'Food access in Ethiopia', years: '2022 to 2024', picture: 'bowl', span: 5, tone: 'gold', pin: [2190, 90, 460],
     text: 'A map of who can reach food and who can afford it, built from travel times, market prices and surveys in 486 communities. It started as my MSc thesis.', url: 'https://doi.org/10.1007/s12571-023-01404-1', link: 'Read the paper' },
   { slug: 'mango-pest-spotting', name: 'Mango pest spotting', years: '2018 to 2020', picture: 'bug', span: 4, tone: 'orange', pin: [270, 100, 400],
-    text: 'At CENVI we built a phone app that identifies mango pests from a photo, and mapped mango trees with satellite images and LiDAR.', url: '', link: '' },
+    text: 'At CENVI we worked on a phone app for finding mango pests in photos, and mapped mango trees with satellite images and LiDAR.', url: '', link: '' },
   { slug: 'city-flood-maps', name: 'City flood maps', years: '2017 to 2018', picture: 'wave', span: 4, tone: 'sky', pin: [1370, 80, 520],
     text: "Flood hazard maps for Victorias City in the Philippines. I presented them to the city's chief executive and planners.", url: '', link: '' },
   { slug: 'crops-in-lidar', name: 'Crops in LiDAR', years: '2014 to 2017', picture: 'tree', span: 4, tone: 'leaf', pin: [650, 100, 560],
@@ -38,7 +38,7 @@ export const projects = [
 // The stops of the flight, in order. x is where the camera hovers.
 export const stops = [
   { id: 'crops', name: 'Crops', title: 'It started with crops', text: 'My first job in Earth observation was mapping crops in the Philippines, using laser scans from a plane. Mangoes came later.', projects: ['crops-in-lidar', 'mango-pest-spotting'] },
-  { id: 'floods', name: 'Floods', title: 'Then the water rose', text: 'I mapped which parts of a city go under, and showed the people who run it.', projects: ['city-flood-maps'] },
+  { id: 'floods', name: 'Floods', title: 'Then the water rose', text: 'I mapped which parts of a city would flood, so that its planners could see what was at risk.', projects: ['city-flood-maps'] },
   { id: 'food', name: 'Food', title: 'Who can get to the market?', text: 'And once you are there, can you afford anything? That took me to the Netherlands.', projects: ['food-access-in-ethiopia', 'food-flows-in-rwanda'] },
   { id: 'cities', name: 'Cities', title: 'What makes a city livable?', text: 'My PhD combines satellite images, AI and citizen science to map livability in a way that carries over from one city to the next. Most of the work goes into the data, not the model.', projects: ['ai-voters', 'city-to-city-transfer', 'data-quality-check'] },
   { id: 'radar', name: 'Radar', title: 'When buildings disappear', text: 'A side project next to my PhD. Radar satellites see through cloud, so they can show when a block of houses was knocked down.', projects: ['radar-change-detection'] },

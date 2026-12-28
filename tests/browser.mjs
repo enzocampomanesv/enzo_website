@@ -110,8 +110,40 @@ const flight = (async () => {
   ok('a marker opens its project', (await p.locator('#panel article:not([hidden]) h2').innerText()) === 'Overhear');
   await p.keyboard.press('Escape');
   await p.locator('[data-leg="2"]').click();
-  await p.waitForTimeout(1800);
+  await p.waitForTimeout(2600);
   ok('the stop links fly there', (await p.locator('.stop.on').innerText()).includes('water'));
+  // from the greeting straight to a stop: the camera takes the shortest way, and no other words come by
+  for (const [leg, x] of [
+    [2, 1330],
+    [5, 3790],
+    [1, 430],
+  ]) {
+    await stopTop(p, 0);
+    await p.waitForTimeout(1800);
+    await p.evaluate(() => {
+      window.trip = [];
+      const look = () => {
+        window.trip.push([window.flight.S.pose[0], document.querySelector('.stop.on').dataset.stop]);
+        if (window.trip.length < 1000) requestAnimationFrame(look);
+      };
+      look();
+    });
+    await p.locator(`[data-leg="${leg}"]`).click();
+    await p.waitForTimeout(2800);
+    const trip = await p.evaluate(() => window.trip.splice(0, 1000, ...Array(1000)));
+    const xs = trip.map((t) => t[0]);
+    const step = Math.max(...xs.slice(1).map((v, i) => Math.abs(v - xs[i])));
+    const words = [...new Set(trip.map((t) => t[1]))].join();
+    ok(
+      `flies straight from the greeting to stop ${leg}`,
+      Math.min(...xs) >= Math.min(2500, x) - 2 &&
+        Math.max(...xs) <= Math.max(2500, x) + 2 &&
+        Math.abs(xs.at(-1) - x) < 5 &&
+        words === `0,${leg}` &&
+        step < 500,
+      JSON.stringify({ min: Math.min(...xs), max: Math.max(...xs), end: xs.at(-1), words, step }),
+    );
+  }
   const fps = await p.evaluate(
     () =>
       new Promise((r) => {

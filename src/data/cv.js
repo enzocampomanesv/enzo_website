@@ -5,7 +5,7 @@ export const intro =
   'I map poverty in Africa using AI and satellite images. My PhD is on data-centric AI for transferable livability mapping, where Earth observation, AI and citizen science meet. I have worked with satellite, radar and laser data since 2014, and led mapping teams in the Philippines for more than four years.';
 
 export const work = [
-  { years: '2023 to 2027', dates: 'March 2023 to March 2027 (expected)', role: 'PhD candidate, GeoAI', base: 'Enschede', did: 'I map livability with satellite images, AI and citizen science, in a way that carries over between cities. Won the 3-Minute Thesis competition at IGARSS 2024.',
+  { years: '2023 to 2027', dates: 'March 2023 to March 2027 (expected)', role: 'PhD candidate, GeoAI', base: 'Enschede', did: 'I map livability with satellite images, AI and citizen science, in a way that carries over between cities. I once explained all of that in three minutes, and won the 3-Minute Thesis competition at IGARSS 2024.',
     place: 'University of Twente, Faculty ITC', town: 'Enschede, Netherlands',
     points: [
       'Research on data-centric AI for transferable livability mapping, within the NWO-funded Space4All project.',
@@ -17,11 +17,11 @@ export const work = [
     ],
     projects: ['ai-voters', 'city-to-city-transfer', 'data-quality-check'],
     side: ['radar-change-detection'] },
-  { years: '2022 to 2023', dates: 'September 2022 to March 2023', role: 'Researcher', base: 'Enschede', did: 'Mapped travel times across Rwanda for a project on how food moves from farms to markets.',
+  { years: '2022 to 2023', dates: 'September 2022 to March 2023', role: 'Researcher', base: 'Enschede', did: 'Food has to get from the farm to the market somehow. I mapped how long it takes to cross every part of Rwanda, 100 metres at a time.',
     place: 'University of Twente, Faculty ITC', town: 'Enschede, Netherlands',
     points: ['Built a 100 m map of travel friction for modelling food flows in Rwanda, with IITA in a CGIAR project.'],
     projects: ['food-flows-in-rwanda'] },
-  { years: '2018 to 2020', dates: 'May 2018 to July 2020', role: 'Senior Science Research Specialist', base: 'Cebu', did: 'Directed the work on a phone app that spots mango pests, and on mapping mango trees with satellite images and LiDAR.',
+  { years: '2018 to 2020', dates: 'May 2018 to July 2020', role: 'Senior Science Research Specialist', base: 'Cebu', did: 'I led the early work on a phone app for finding pests on mangoes, including how the photos for it were collected. We also mapped the mango trees themselves, with satellite images and LiDAR.',
     place: 'Center for Environmental Informatics (CENVI)', town: 'Cebu, Philippines',
     points: [
       'Directed the development of deep learning models that detect mango pests and diseases in phone photos, and designed how the photos were collected.',
@@ -30,11 +30,11 @@ export const work = [
       "Consulted part-time: mapping support for the search and rescue after Naga City's landslide, and technical lead of a suitability study for a Climate Smart Village in Dumanjug.",
     ],
     projects: ['mango-pest-spotting'] },
-  { years: '2017 to 2018', dates: 'June 2017 to April 2018', role: 'Technical GIS Consultant', base: 'Cebu', did: "Modelled floods, mapped what was at risk, and presented it to the city's chief executive and planners.",
+  { years: '2017 to 2018', dates: 'June 2017 to April 2018', role: 'Technical GIS Consultant', base: 'Cebu', did: "I simulated floods in Victorias City to find out which infrastructure they would hit. That gave the city's chief executive and planners a map of what to protect.",
     place: 'Victorias City Flood Mapping Project', town: 'Cebu, Philippines',
     points: ["Modelled floods with FLO-2D on LiDAR and IfSAR elevation data, mapped which infrastructure was at risk, and presented the results to the city's chief executive and planners."],
     projects: ['city-flood-maps'] },
-  { years: '2014 to 2017', dates: 'June 2014 to May 2017', role: 'Supervising Science Research Specialist', base: 'Cebu', did: 'Started as research associate and was promoted twice. By the end I directed the technical work of 13 people.',
+  { years: '2014 to 2017', dates: 'June 2014 to May 2017', role: 'Supervising Science Research Specialist', base: 'Cebu', did: 'My first job in Earth observation. I started as a research associate, and within three years I was directing the technical work of 13 people.',
     place: 'Phil-LiDAR 2, University of the Philippines Cebu', town: 'Philippines',
     points: [
       'Started as Research Associate, promoted in 2015 and again in 2016. Technical lead from 2015.',

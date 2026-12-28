@@ -37,8 +37,11 @@ function arrive(p) {
 function measure() {
   flight.S.bases = words.map((w) => w.parentElement.offsetTop + w.offsetHeight);
 }
-const goTo = (i, smooth = true) =>
-  scrollTo({ top: section.offsetTop + i * step(), behavior: smooth && !calm.matches ? 'smooth' : 'instant' });
+// The page jumps to its new place at once, and the camera flies there in one go.
+function goTo(i, fly = true) {
+  if (fly && !calm.matches) flight.hop(i);
+  scrollTo({ top: section.offsetTop + i * step(), behavior: 'instant' });
+}
 
 flight.S.onmove = arrive;
 flight.S.onframe = (project) => {
